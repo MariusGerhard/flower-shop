@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { CanActivateChildFn, CanActivateFn, Router } from '@angular/router';
 
 import { FirebaseService } from '../shared/services/firebase.service';
+import { REGISTRATION_OPEN } from '../shared/registration';
 import { UiService } from '../shared/services/ui.service';
 
 /** Only lets logged-in users through; others are sent to the login page. */
@@ -28,6 +29,10 @@ export const profileGuard: CanActivateChildFn = async (_route, state) => {
   await firebase.profileReady;
   if (!firebase.profileMissing() || state.url.startsWith('/complete-profile')) {
     return true;
+  }
+  if (!REGISTRATION_OPEN) {
+    ui.notify('auth.registrationClosed', undefined, 4000);
+    return router.createUrlTree(['/']);
   }
   ui.notify('auth.completeProfile');
   return router.createUrlTree(['/complete-profile']);

@@ -11,6 +11,7 @@ const MESSAGES: Record<string, TranslationKey> = {
   'auth/too-many-requests': 'errors.tooManyRequests',
   // Auth: registration
   'auth/email-already-in-use': 'errors.emailInUse',
+  'auth/admin-restricted-operation': 'auth.registrationClosed',
   'auth/weak-password': 'errors.weakPassword',
   // Auth: Google / Facebook popup
   'auth/popup-closed-by-user': 'errors.popupClosed',

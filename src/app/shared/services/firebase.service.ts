@@ -9,6 +9,7 @@ import {
   User,
   createUserWithEmailAndPassword,
   deleteUser,
+  getAdditionalUserInfo,
   getAuth,
   onAuthStateChanged,
   sendPasswordResetEmail,
@@ -43,6 +44,7 @@ import { environment } from '../../../environments/environment';
 import { Bouquet, BouquetFilter, BouquetInput } from '../models/bouquet.model';
 import { Order, newestFirst } from '../models/order.model';
 import { UserModel } from '../models/user.model';
+import { REGISTRATION_OPEN } from '../registration';
 import { UiService } from './ui.service';
 
 export interface LoginData {
@@ -290,8 +292,19 @@ export class FirebaseService {
 
   private async loginWithPopup(provider: GoogleAuthProvider | FacebookAuthProvider): Promise<void> {
     try {
-      const { user } = await signInWithPopup(this.auth, provider);
+      const credential = await signInWithPopup(this.auth, provider);
+      const { user } = credential;
       if (!(await this.hasProfile(user.uid))) {
+        if (!REGISTRATION_OPEN) {
+          // Do not keep an account that this login has just created
+          if (getAdditionalUserInfo(credential)?.isNewUser) {
+            await deleteUser(user);
+          } else {
+            await signOut(this.auth);
+          }
+          this.ui.notify('auth.registrationClosed', undefined, 4000);
+          return;
+        }
         if ((await getDoc(doc(this.db, BLOCKED, user.uid))).exists()) {
           await signOut(this.auth);
           this.ui.notify('auth.loginDisabled');

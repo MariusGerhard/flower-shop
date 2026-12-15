@@ -34,6 +34,7 @@ export const en = {
     control: 'Control',
     legalNotice: 'Legal-Notice',
     conditions: 'Conditions',
+    privacy: 'Privacy Policy',
   },
   nav: {
     home: 'Home',
@@ -53,6 +54,7 @@ export const en = {
   footer: {
     rights: 'Marius Gerhard. All rights reserved.',
     legalNotice: 'Legal Notice',
+    privacy: 'Privacy Policy',
   },
   auth: {
     accountCreated: 'Account created. Login successful',
@@ -62,8 +64,13 @@ export const en = {
     logoutSuccessful: 'Logout successful',
     pleaseLogin: 'Please login first',
     adminOnly: 'This area is only for admins',
+    registrationClosed: 'New accounts are not available at the moment.',
     completeProfile: 'Please complete your profile first',
     profileCompleted: 'Your profile is complete. Enjoy browsing!',
+  },
+  demo: {
+    title: 'Demo only:',
+    text: 'This shop does not sell anything. Orders are not delivered and cost nothing.',
   },
   home: {
     card1Before: 'The ',
@@ -113,6 +120,8 @@ export const en = {
     ageHint: 'You must be at least 16 years old',
     agree: 'Agree to',
     terms: 'Terms and Conditions',
+    privacyHint: 'How we process your data is explained in the',
+    privacyLink: 'privacy policy',
   },
   reset: {
     title: 'Reset Flower Shop Password',
@@ -288,11 +297,10 @@ export const en = {
     providedBy: 'The Service on',
     providedBy2: 'is provided by:',
     postalAddress: 'Postal Address:',
-    phone: 'Phone:',
-    fax: 'Fax:',
     email: 'Email:',
     lookInto: 'Look into:',
     terms: 'Terms and Conditions',
+    incomplete: 'The contact details are not complete yet.',
   },
   terms: {
     backToRegister: 'Back to Register',

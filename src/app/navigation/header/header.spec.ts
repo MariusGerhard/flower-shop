@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import { FirebaseMock, createFirebaseMock, provideFirebaseMock, testUser } from '../../../testing/firebase-mock';
 import { I18nService } from '../../i18n/i18n.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
+import { REGISTRATION_OPEN } from '../../shared/registration';
 import { Header } from './header';
 
 describe('Header', () => {
@@ -28,11 +29,11 @@ describe('Header', () => {
     expect(fixture.nativeElement.querySelector('.nav-item').textContent.trim()).toBe('Bouquets');
   });
 
-  it('shows Home, Login and Register for anonymous users', async () => {
+  it('shows Home, Login and, if open, Register for anonymous users', async () => {
     const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
 
-    expect(linkTexts(fixture.nativeElement)).toEqual(['Home', 'Login', 'Register']);
+    expect(linkTexts(fixture.nativeElement)).toEqual(['Home', 'Login', ...(REGISTRATION_OPEN ? ['Register'] : [])]);
   });
 
   it('shows the shop links and Logout for logged-in users', async () => {
@@ -112,7 +113,7 @@ describe('Header', () => {
       items[0].click();
       await fixture.whenStable();
 
-      expect(linkTexts(el)).toEqual(['Start', 'Anmelden', 'Registrieren']);
+      expect(linkTexts(el)).toEqual(['Start', 'Anmelden', ...(REGISTRATION_OPEN ? ['Registrieren'] : [])]);
       expect(el.querySelector('.nav-item')!.textContent!.trim()).toBe('Start');
       expect(el.querySelector('.language-button img')!.getAttribute('src')).toBe('/assets/flags/de.svg');
       expect(el.querySelector('.language-button')!.getAttribute('aria-label')).toBe('Sprache wechseln');

@@ -13,6 +13,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { catchError, of, switchMap } from 'rxjs';
 
+import { DemoNotice } from '../../shared/demo-notice/demo-notice';
 import { AutofocusDirective } from '../../shared/directives/autofocus.directive';
 import { Bouquet, BouquetFilter } from '../../shared/models/bouquet.model';
 import { ORDER_EVENTS } from '../../shared/models/order.model';
@@ -31,6 +32,7 @@ const MESSAGE_PRICE = 3;
 @Component({
   selector: 'app-bouquets',
   imports: [
+    DemoNotice,
     AutofocusDirective,
     CurrencyPipe,
     FormsModule,

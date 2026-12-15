@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatRadioModule } from '@angular/material/radio';
 
+import { DemoNotice } from '../../shared/demo-notice/demo-notice';
 import { birthdateRange } from '../../shared/models/user.model';
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
@@ -19,6 +20,7 @@ import { I18nService } from '../../i18n/i18n.service';
 @Component({
   selector: 'app-register',
   imports: [
+    DemoNotice,
     FormsModule,
     RouterLink,
     MatButtonModule,

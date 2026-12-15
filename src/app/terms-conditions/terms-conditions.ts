@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { FirebaseService } from '../shared/services/firebase.service';
 import { HeaderTitleService } from '../shared/services/header-title.service';
 import { I18nService } from '../i18n/i18n.service';
+import { REGISTRATION_OPEN } from '../shared/registration';
 
 @Component({
   selector: 'app-terms-conditions',
@@ -16,6 +17,7 @@ export class TermsConditions {
   protected readonly i18n = inject(I18nService);
   protected readonly t = this.i18n.t;
 
+  protected readonly isRegistrationOpen = REGISTRATION_OPEN;
   /** "Back to Register" only makes sense when nobody is logged in. */
   protected readonly isAuth = inject(FirebaseService).isAuth;
 

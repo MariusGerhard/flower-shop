@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  width: 90%;
+  max-width: 500px;
+  margin: 10px auto;
+}
+
+.notice {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+  line-height: 1.4;
+}

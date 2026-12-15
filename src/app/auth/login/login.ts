@@ -10,6 +10,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
 import { I18nService } from '../../i18n/i18n.service';
+import { REGISTRATION_OPEN } from '../../shared/registration';
 
 @Component({
   selector: 'app-login',
@@ -31,6 +32,7 @@ export class Login {
 
   private readonly firebase = inject(FirebaseService);
 
+  protected readonly isRegistrationOpen = REGISTRATION_OPEN;
   protected readonly isLoading = signal(false);
 
   constructor() {

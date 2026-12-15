@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
 
 import { FirebaseMock, UiMock, createFirebaseMock, createUiMock, provideFirebaseMock, testUser } from '../../testing/firebase-mock';
+import { REGISTRATION_OPEN } from '../shared/registration';
 import { adminGuard, authGuard, profileGuard } from './auth.guard';
 
 describe('authGuard', () => {
@@ -106,11 +107,12 @@ describe('profileGuard', () => {
     expect(await runGuard('/shop')).toBe(true);
   });
 
-  it('sends users without a profile to the form, but not in a loop', async () => {
+  it('sends users without a profile away from the shop, but not in a loop', async () => {
     firebase.profileMissing.set(true);
 
     const result = await runGuard('/orders');
-    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/complete-profile');
+    const target = REGISTRATION_OPEN ? '/complete-profile' : '/';
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe(target);
     expect(await runGuard('/complete-profile')).toBe(true);
   });
 });
