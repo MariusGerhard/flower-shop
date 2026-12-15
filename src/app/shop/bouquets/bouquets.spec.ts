@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NgForm } from '@angular/forms';
 import { Router, provideRouter } from '@angular/router';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { of } from 'rxjs';
@@ -45,36 +44,22 @@ describe('Bouquets', () => {
     component = fixture.componentInstance;
   });
 
-  it('starts in search mode', async () => {
-    await fixture.whenStable();
-
-    expect(fixture.nativeElement.querySelector('h1').textContent).toBe('All Bouquets');
-  });
-
-  it('lists all bouquets after "show all"', async () => {
-    component['showAll']();
+  it('lists all bouquets right away', async () => {
     await fixture.whenStable();
 
     const titles = Array.from(fixture.nativeElement.querySelectorAll('mat-card-title')).map((t) =>
       (t as HTMLElement).textContent?.trim(),
     );
     expect(titles).toEqual(['Rose Dream', 'Tulip Joy']);
-    expect(firebase.watchBouquets).toHaveBeenLastCalledWith(null);
+    expect(fixture.nativeElement.querySelector('h1').textContent).toBe('All Bouquets');
   });
 
-  it('searches by name first, then by category', async () => {
-    component['onSearch']({ value: { name: 'Rose' } } as NgForm);
-    await fixture.whenStable();
-    expect(firebase.watchBouquets).toHaveBeenLastCalledWith({ name: 'Rose' });
-
-    component['onSearch']({ value: { category: 'Mum' } } as NgForm);
-    await fixture.whenStable();
-    expect(firebase.watchBouquets).toHaveBeenLastCalledWith({ category: 'Mum' });
-    expect(component['mode']()).toBe('list');
+  it('shows the season with month names', () => {
+    expect(component['season'](rose)).toBe('Available all year');
+    expect(component['season']({ ...rose, seasonStart: 2, seasonEnd: 10 })).toBe('Available from February to October');
   });
 
   it('filters the list by name, flower or category', () => {
-    TestBed.tick(); // toObservable() emits after the first change detection
     component['listFilter'].set('tulip');
     expect(component['visibleBouquets']().map((b) => b.id)).toEqual(['b2']);
 
@@ -170,10 +155,11 @@ describe('Bouquets', () => {
 
   it('goes back step by step', () => {
     component['onDetails'](rose);
+    component['mode'].set('order');
     component['back']();
-    expect(component['mode']()).toBe('list');
+    expect(component['mode']()).toBe('detail');
 
     component['back']();
-    expect(component['mode']()).toBe('search');
+    expect(component['mode']()).toBe('list');
   });
 });

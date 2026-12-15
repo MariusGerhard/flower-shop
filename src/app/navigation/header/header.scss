@@ -1,9 +1,9 @@
 .toolbar {
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
+  background: var(--app-bar);
+  color: var(--app-on-bar);
   margin-bottom: 10px;
   gap: 10px;
-  --mat-icon-button-icon-color: var(--mat-sys-on-primary);
+  --mat-icon-button-icon-color: var(--app-on-bar);
 }
 
 .start {

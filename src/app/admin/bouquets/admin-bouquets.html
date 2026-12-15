@@ -9,10 +9,10 @@
         @case ('search') {
           <form #searchForm="ngForm" (ngSubmit)="onSearch(searchForm)">
             <div class="row actions">
-              <button type="submit" matButton="filled" color="accent" class="search-button" [disabled]="!searchForm.valid">{{ t('common.search') }}</button>
+              <button type="submit" matButton="filled" class="search-button" [disabled]="!searchForm.valid">{{ t('common.search') }}</button>
               <span class="spacer"></span>
-              <button type="button" matIconButton (click)="startAdd()" [attr.aria-label]="t('adminBouquets.addBouquet')"><mat-icon color="primary">add</mat-icon></button>
-              <button type="button" matIconButton (click)="load(null)" [attr.aria-label]="t('common.showAll')"><mat-icon color="primary">list</mat-icon></button>
+              <button type="button" matIconButton (click)="startAdd()" [attr.aria-label]="t('adminBouquets.addBouquet')"><mat-icon>add</mat-icon></button>
+              <button type="button" matIconButton (click)="load(null)" [attr.aria-label]="t('common.showAll')"><mat-icon>list</mat-icon></button>
             </div>
             <mat-form-field>
               <mat-label>{{ t('adminBouquets.name') }}</mat-label>
@@ -32,12 +32,12 @@
         @case ('list') {
           <div class="row actions">
             <span class="spacer"></span>
-            <button type="button" matIconButton (click)="startAdd()" [attr.aria-label]="t('adminBouquets.addBouquet')"><mat-icon color="primary">add</mat-icon></button>
-            <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon color="primary">search</mat-icon></button>
+            <button type="button" matIconButton (click)="startAdd()" [attr.aria-label]="t('adminBouquets.addBouquet')"><mat-icon>add</mat-icon></button>
+            <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon>search</mat-icon></button>
           </div>
           @if (pictureUrl(); as url) {
             <div class="picture">
-              <button matIconButton color="primary" (click)="pictureUrl.set(null)" [attr.aria-label]="t('adminBouquets.closePicture')"><mat-icon>close</mat-icon></button>
+              <button matIconButton (click)="pictureUrl.set(null)" [attr.aria-label]="t('adminBouquets.closePicture')"><mat-icon>close</mat-icon></button>
               <img [src]="url" width="300" height="300" [alt]="t('adminBouquets.picture')">
             </div>
           }
@@ -63,11 +63,11 @@
                 <th mat-header-cell *matHeaderCellDef>{{ t('adminBouquets.columnAction') }}</th>
                 <td mat-cell *matCellDef="let row" class="action-cell">
                   @if (row.path) {
-                    <button matIconButton [matTooltip]="t('adminBouquets.showPicture')" (click)="showPicture(row)"><mat-icon color="primary">photo_camera</mat-icon></button>
-                    <button matIconButton [matTooltip]="t('adminBouquets.removePicture')" (click)="deletePicture(row)"><mat-icon color="primary">hide_image</mat-icon></button>
+                    <button matIconButton [matTooltip]="t('adminBouquets.showPicture')" (click)="showPicture(row)"><mat-icon>photo_camera</mat-icon></button>
+                    <button matIconButton [matTooltip]="t('adminBouquets.removePicture')" (click)="deletePicture(row)"><mat-icon>hide_image</mat-icon></button>
                   }
-                  <button matIconButton [matTooltip]="t('adminBouquets.edit')" (click)="onEdit(row)"><mat-icon color="primary">edit</mat-icon></button>
-                  <button matIconButton [matTooltip]="t('adminBouquets.delete')" (click)="onDelete(row)"><mat-icon color="warn">delete</mat-icon></button>
+                  <button matIconButton [matTooltip]="t('adminBouquets.edit')" (click)="onEdit(row)"><mat-icon>edit</mat-icon></button>
+                  <button matIconButton [matTooltip]="t('adminBouquets.delete')" (click)="onDelete(row)"><mat-icon class="danger">delete</mat-icon></button>
                 </td>
               </ng-container>
               <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -85,15 +85,15 @@
           <form #bouquetForm="ngForm" (ngSubmit)="mode() === 'add' ? onAdd(bouquetForm) : onUpdate(bouquetForm)">
             <div class="row actions gap-sm">
               @if (mode() === 'add') {
-                <button type="submit" matButton="filled" color="accent" [disabled]="!bouquetForm.valid || isLoading()">{{ t('adminBouquets.add') }}</button>
-                <button type="button" matButton="filled" color="warn" (click)="bouquetForm.resetForm()" [disabled]="isLoading()">{{ t('adminBouquets.clear') }}</button>
+                <button type="submit" matButton="filled" [disabled]="!bouquetForm.valid || isLoading()">{{ t('adminBouquets.add') }}</button>
+                <button type="button" matButton="text" (click)="bouquetForm.resetForm()" [disabled]="isLoading()">{{ t('adminBouquets.clear') }}</button>
               } @else {
-                <button type="submit" matButton="filled" color="accent" class="search-button"
+                <button type="submit" matButton="filled" class="search-button"
                         [disabled]="!bouquetForm.valid || bouquetForm.pristine || isLoading()">{{ t('adminBouquets.update') }}</button>
               }
               <span class="spacer"></span>
-              <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon color="primary">search</mat-icon></button>
-              <button type="button" matIconButton (click)="load(null)" [attr.aria-label]="t('common.showAll')"><mat-icon color="primary">list</mat-icon></button>
+              <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon>search</mat-icon></button>
+              <button type="button" matIconButton (click)="load(null)" [attr.aria-label]="t('common.showAll')"><mat-icon>list</mat-icon></button>
             </div>
             <div class="col-center">
               <mat-form-field>

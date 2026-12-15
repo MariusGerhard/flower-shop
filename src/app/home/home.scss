@@ -1,50 +1,56 @@
 span {
-  color: forestgreen;
+  color: var(--app-leaf-green);
   font-weight: bold;
 }
 
 a {
-  color: forestgreen;
+  color: var(--app-leaf-green);
+}
+
+.logo-big,
+.logo-medium {
+  background: center / contain no-repeat;
 }
 
 .logo-big {
-  width: 523px;
-  height: 200px;
-  margin-top: 7px;
-  background: url('/assets/logos/logo_big.png') no-repeat;
+  width: 314px;
+  height: 120px;
+  margin-top: 4px;
+  background-image: url('/assets/logos/logo_big.png');
 }
 
 .logo-medium {
-  width: 366px;
-  height: 140px;
-  background: url('/assets/logos/logo_medium.png') no-repeat;
+  width: 220px;
+  height: 84px;
+  background-image: url('/assets/logos/logo_medium.png');
 }
 
+// Phones: cards below each other, picture on the left
 .cards {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  margin: 2% 0;
-  text-align: center;
+  display: grid;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 12px auto;
+  padding: 0 5%;
 }
 
 mat-card {
-  width: 320px;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 120px;
+  overflow: hidden;
 }
 
-mat-card-header {
-  justify-content: center;
-}
-
+mat-card-header,
 mat-card-content {
-  padding-top: 12px;
+  padding: 8px 12px;
 }
 
 .pic {
-  width: 320px;
-  height: 210px;
-  background-repeat: no-repeat;
+  grid-row: 1 / 3;
+  grid-column: 1;
+  background: center / cover no-repeat;
 }
 
 .pic-1 {
@@ -59,15 +65,23 @@ mat-card-content {
   background-image: url('/assets/images/home_pic_3_small.jpg');
 }
 
-// Large screens: big pictures
-@media (min-width: 1280px) {
-  mat-card,
-  .pic {
-    width: 640px;
+// Larger screens: cards side by side, picture between title and text
+@media (min-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+
+  mat-card {
+    display: flex;
+  }
+
+  mat-card-header {
+    justify-content: center;
   }
 
   .pic {
-    height: 420px;
+    height: 200px;
   }
 
   .pic-1 {

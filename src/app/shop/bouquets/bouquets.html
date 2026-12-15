@@ -1,33 +1,7 @@
 <section class="col-center gap-sm fade-in">
   @switch (mode()) {
-    @case ('search') {
-      <h1>{{ t('bouquets.title') }}</h1>
-      <mat-card class="content-card">
-        <mat-card-content>
-          <form #searchForm="ngForm" (ngSubmit)="onSearch(searchForm)">
-            <div class="row actions">
-              <button type="submit" matButton="filled" color="accent" class="search-button" [disabled]="!searchForm.valid"><mat-icon>search</mat-icon>{{ t('common.search') }}</button>
-              <span class="spacer"></span>
-              <button type="button" matIconButton (click)="showAll()" [attr.aria-label]="t('bouquets.showAll')">
-                <mat-icon color="primary">list</mat-icon>
-              </button>
-            </div>
-            <div class="col-center">
-              <mat-form-field>
-                <mat-label>{{ t('bouquets.name') }}</mat-label><mat-icon matIconPrefix>local_florist</mat-icon>
-                <input matInput type="text" name="name" #name="ngModel" ngModel minlength="3" maxlength="50" required [disabled]="!!category.value">
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label>{{ t('bouquets.category') }}</mat-label><mat-icon matIconPrefix>favorite</mat-icon>
-                <input matInput type="text" name="category" #category="ngModel" ngModel minlength="3" maxlength="50" required [disabled]="!!name.value">
-              </mat-form-field>
-            </div>
-          </form>
-        </mat-card-content>
-      </mat-card>
-    }
-
     @case ('list') {
+      <h1>{{ t('bouquets.title') }}</h1>
       <mat-card class="content-card">
         <mat-card-content>
           <mat-form-field class="full-width">
@@ -73,12 +47,12 @@
           <mat-card-content>
             <h3 class="category">{{ t('bouquets.willLove', { category: bouquet.category }) }}</h3>
             <p>{{ bouquet.description }}</p>
-            <h2>{{ t('bouquets.available', { start: bouquet.seasonStart, end: bouquet.seasonEnd }) }}</h2>
+            <h2>{{ season(bouquet) }}</h2>
             <h2>{{ t('bouquets.price') }} <span class="green">{{ bouquet.price | currency: 'EUR' : 'symbol' : undefined : i18n.locale() }}</span></h2>
           </mat-card-content>
           <mat-card-actions class="row-center gap-sm">
-            <button matButton="filled" color="primary" (click)="mode.set('order')"><mat-icon>shopping_cart</mat-icon>{{ t('bouquets.order') }}</button>
-            <button matButton="filled" color="accent" (click)="mode.set('extras')"><mat-icon>redeem</mat-icon>{{ t('bouquets.extras') }}</button>
+            <button matButton="filled" (click)="mode.set('order')"><mat-icon>shopping_cart</mat-icon>{{ t('bouquets.order') }}</button>
+            <button matButton="tonal" (click)="mode.set('extras')"><mat-icon>redeem</mat-icon>{{ t('bouquets.extras') }}</button>
           </mat-card-actions>
         </mat-card>
       }
@@ -96,7 +70,7 @@
           <h4 class="green">{{ t('bouquets.price') }} {{ totalPrice() | currency: 'EUR' : 'symbol' : undefined : i18n.locale() }}</h4>
           <div class="row-center gap-lg">
             <p class="crimson">{{ t('bouquets.moreUnique') }}</p>
-            <button matButton="filled" color="accent" (click)="mode.set('extras')"><mat-icon>redeem</mat-icon>{{ t('bouquets.customise') }}</button>
+            <button matButton="tonal" (click)="mode.set('extras')"><mat-icon>redeem</mat-icon>{{ t('bouquets.customise') }}</button>
           </div>
           <mat-form-field class="narrow">
             <mat-label>{{ t('bouquets.pickUp') }}</mat-label>
@@ -107,7 +81,7 @@
             <mat-datepicker-toggle matIconSuffix [for]="picker" />
             <mat-datepicker #picker />
           </mat-form-field>
-          <button class="narrow" matButton="filled" color="primary" (click)="onOrder()" [disabled]="isOrdering() || !pickUpDate()"><mat-icon>send</mat-icon>{{ t('bouquets.sendOrder') }}</button>
+          <button class="narrow" matButton="filled" (click)="onOrder()" [disabled]="isOrdering() || !pickUpDate()"><mat-icon>send</mat-icon>{{ t('bouquets.sendOrder') }}</button>
         </mat-card-content>
       </mat-card>
     }
@@ -134,13 +108,13 @@
                       [value]="message()" (input)="message.set($any($event.target).value)"></textarea>
             <mat-hint align="end">{{ message().length }} / 250</mat-hint>
           </mat-form-field>
-          <button matButton="filled" color="primary" (click)="mode.set('order')"><mat-icon>shopping_cart</mat-icon>{{ t('bouquets.order') }}</button>
+          <button matButton="filled" (click)="mode.set('order')"><mat-icon>shopping_cart</mat-icon>{{ t('bouquets.order') }}</button>
         </mat-card-content>
       </mat-card>
     }
   }
 
-  @if (mode() !== 'search') {
-    <button matButton="filled" color="warn" class="back-button" (click)="back()"><mat-icon>arrow_back</mat-icon>{{ t('common.back') }}</button>
+  @if (mode() !== 'list') {
+    <button matButton="text" class="back-button" (click)="back()"><mat-icon>arrow_back</mat-icon>{{ t('common.back') }}</button>
   }
 </section>

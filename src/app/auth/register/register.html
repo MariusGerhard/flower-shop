@@ -11,8 +11,8 @@
     <mat-card class="content-card">
       <mat-card-content class="col-center gap-sm">
         <mat-radio-group [attr.aria-label]="t('register.gender')" ngModel name="gender" required #gender="ngModel">
-          <mat-radio-button value="Mr." color="primary">{{ t('register.male') }}</mat-radio-button>
-          <mat-radio-button value="Mrs." color="warn">{{ t('register.female') }}</mat-radio-button>
+          <mat-radio-button value="Mr.">{{ t('register.male') }}</mat-radio-button>
+          <mat-radio-button value="Mrs.">{{ t('register.female') }}</mat-radio-button>
         </mat-radio-group>
         @if (gender.touched && gender.hasError('required')) {
           <mat-error>{{ t('register.genderRequired') }}</mat-error>
@@ -62,12 +62,12 @@
           <mat-datepicker #picker />
         </mat-form-field>
 
-        <mat-checkbox ngModel name="conditions" color="warn" required>
+        <mat-checkbox ngModel name="conditions" required>
           {{ t('register.agree') }} <a routerLink="/terms">{{ t('register.terms') }}</a>.
         </mat-checkbox>
         <p>{{ t('register.privacyHint') }} <a routerLink="/privacy">{{ t('register.privacyLink') }}</a>.</p>
 
-        <button matButton="filled" type="submit" color="accent" [disabled]="isLoading() || f.invalid"><mat-icon>person_add</mat-icon>{{ t('common.submit') }}</button>
+        <button matButton="filled" type="submit" [disabled]="isLoading() || f.invalid"><mat-icon>person_add</mat-icon>{{ t('common.submit') }}</button>
       </mat-card-content>
     </mat-card>
   </form>

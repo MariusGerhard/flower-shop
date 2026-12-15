@@ -64,7 +64,7 @@ describe('I18nService', () => {
     const i18n = TestBed.inject(I18nService);
     i18n.setLanguage('en');
 
-    expect(i18n.t('bouquets.available', { start: 3, end: 5 })).toBe('Available between 3 and 5');
+    expect(i18n.t('bouquets.available', { start: 3, end: 5 })).toBe('Available from 3 to 5');
     expect(i18n.t('paginator.range', { start: 1, end: 5, total: 12 })).toBe('1 – 5 of 12');
   });
 

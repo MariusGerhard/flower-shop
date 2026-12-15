@@ -8,4 +8,10 @@ mat-card-content {
 
 button {
   width: 50%;
+  min-width: 240px;
+}
+
+p {
+  padding: 0 16px;
+  text-align: center;
 }

@@ -9,7 +9,7 @@
   </h4>
   @if (isRegistrationOpen && !isAuth()) {
     <div class="row-center">
-      <button matButton="filled" color="accent" routerLink="/register">{{ t('terms.backToRegister') }}</button>
+      <button matButton="filled" routerLink="/register">{{ t('terms.backToRegister') }}</button>
     </div>
   }
   <h4>AGREEMENT TO TERMS</h4>
@@ -874,9 +874,9 @@
     please contact us at:
   </p>
   <div class="row-center gap-sm bottom-button">
-    <button matButton="filled" color="warn" routerLink="/notice">{{ t('terms.legalNotice') }}</button>
+    <button matButton="tonal" routerLink="/notice">{{ t('terms.legalNotice') }}</button>
     @if (isRegistrationOpen && !isAuth()) {
-      <button matButton="filled" color="accent" routerLink="/register">{{ t('terms.backToRegister') }}</button>
+      <button matButton="filled" routerLink="/register">{{ t('terms.backToRegister') }}</button>
     }
   </div>
 </section>
