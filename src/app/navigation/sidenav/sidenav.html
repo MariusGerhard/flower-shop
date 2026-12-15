@@ -5,7 +5,7 @@
   </a>
   @if (isAuth()) {
     <a mat-list-item routerLink="/shop" (click)="closeNav.emit()">
-      <mat-icon matListItemIcon>shop</mat-icon>
+      <mat-icon matListItemIcon>storefront</mat-icon>
       <span matListItemTitle>{{ t('nav.shop') }}</span>
     </a>
     <a mat-list-item routerLink="/bouquets" (click)="closeNav.emit()">
@@ -17,11 +17,11 @@
       <span matListItemTitle>{{ t('nav.customBouquets') }}</span>
     </a>
     <a mat-list-item routerLink="/profile" (click)="closeNav.emit()">
-      <mat-icon matListItemIcon>account_box</mat-icon>
+      <mat-icon matListItemIcon>account_circle</mat-icon>
       <span matListItemTitle>{{ t('nav.profile') }}</span>
     </a>
     <a mat-list-item routerLink="/orders" (click)="closeNav.emit()">
-      <mat-icon matListItemIcon>receipt</mat-icon>
+      <mat-icon matListItemIcon>receipt_long</mat-icon>
       <span matListItemTitle>{{ t('nav.myOrders') }}</span>
     </a>
     @if (isAdmin()) {
@@ -36,12 +36,12 @@
     </button>
   } @else {
     <a mat-list-item routerLink="/login" (click)="closeNav.emit()">
-      <mat-icon matListItemIcon>input</mat-icon>
+      <mat-icon matListItemIcon>login</mat-icon>
       <span matListItemTitle>{{ t('nav.login') }}</span>
     </a>
     @if (isRegistrationOpen) {
       <a mat-list-item routerLink="/register" (click)="closeNav.emit()">
-        <mat-icon matListItemIcon>assignment</mat-icon>
+        <mat-icon matListItemIcon>person_add</mat-icon>
         <span matListItemTitle>{{ t('nav.register') }}</span>
       </a>
     }

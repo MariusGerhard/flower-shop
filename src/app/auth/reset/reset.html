@@ -7,7 +7,7 @@
     <mat-card class="content-card">
       <mat-card-content class="col-center gap-sm">
         <mat-form-field>
-          <mat-label>{{ t('reset.email') }}</mat-label>
+          <mat-label>{{ t('reset.email') }}</mat-label><mat-icon matIconPrefix>mail</mat-icon>
           <input type="email" matInput ngModel name="email" email required #email="ngModel" autocomplete="email">
           @if (email.hasError('required')) {
             <mat-error>{{ t('common.fieldRequired') }}</mat-error>
@@ -15,7 +15,7 @@
             <mat-error>{{ t('common.emailInvalid') }}</mat-error>
           }
         </mat-form-field>
-        <button matButton="filled" type="submit" color="accent" [disabled]="f.invalid || isLoading()">{{ t('common.submit') }}</button>
+        <button matButton="filled" type="submit" color="accent" [disabled]="f.invalid || isLoading()"><mat-icon>send</mat-icon>{{ t('common.submit') }}</button>
       </mat-card-content>
     </mat-card>
   </form>

@@ -21,12 +21,12 @@
         }
       </mat-card-content>
     </mat-card>
-    <button matButton="filled" color="warn" (click)="selected.set(null)">{{ t('common.back') }}</button>
+    <button matButton="filled" color="warn" (click)="selected.set(null)"><mat-icon>arrow_back</mat-icon>{{ t('common.back') }}</button>
   } @else {
     <mat-card class="content-card">
       <mat-card-content>
         <mat-form-field class="full-width">
-          <mat-label>{{ t('common.filter') }}</mat-label>
+          <mat-label>{{ t('common.filter') }}</mat-label><mat-icon matIconPrefix>search</mat-icon>
           <input matInput appAutofocus (keyup)="applyFilter($event)" [placeholder]="t('myOrders.filterPlaceholder')">
         </mat-form-field>
         <div class="mat-elevation-z2">
@@ -57,6 +57,6 @@
         </div>
       </mat-card-content>
     </mat-card>
-    <button matButton="filled" color="warn" routerLink="/shop">{{ t('common.back') }}</button>
+    <button matButton="filled" color="warn" routerLink="/shop"><mat-icon>arrow_back</mat-icon>{{ t('common.back') }}</button>
   }
 </section>

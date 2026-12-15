@@ -11,7 +11,7 @@
             <div class="row actions">
               <button type="submit" matButton="filled" color="accent" class="search-button" [disabled]="searchForm.invalid">{{ t('common.search') }}</button>
               <span class="spacer"></span>
-              <button type="button" matIconButton (click)="showAll()" [attr.aria-label]="t('adminUsers.showAll')"><mat-icon color="primary">cached</mat-icon></button>
+              <button type="button" matIconButton (click)="showAll()" [attr.aria-label]="t('adminUsers.showAll')"><mat-icon color="primary">list</mat-icon></button>
             </div>
             <div class="col-center">
               <mat-form-field>
@@ -83,7 +83,7 @@
             <div class="row actions">
               <span class="spacer"></span>
               <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon color="primary">search</mat-icon></button>
-              <button type="button" matIconButton (click)="mode.set('list')" [attr.aria-label]="t('adminBouquets.backToList')"><mat-icon color="primary">cached</mat-icon></button>
+              <button type="button" matIconButton (click)="mode.set('list')" [attr.aria-label]="t('adminBouquets.backToList')"><mat-icon color="primary">list</mat-icon></button>
             </div>
             <p>{{ t('adminUsers.changeRoleOf') }} <b class="crimson">{{ user.firstName }} {{ user.lastName }}</b></p>
             <p>{{ t('adminUsers.email') }} <b class="crimson">{{ user.email }}</b></p>

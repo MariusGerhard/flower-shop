@@ -12,3 +12,8 @@
 mat-icon {
   color: var(--mat-sys-on-primary) !important;
 }
+
+// "Logout" is a button, whose text would be centered
+button[mat-list-item] {
+  text-align: start;
+}

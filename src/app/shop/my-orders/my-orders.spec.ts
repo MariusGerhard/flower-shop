@@ -64,7 +64,7 @@ describe('MyOrders', () => {
     expect(el.textContent).toContain('Alles Gute');
 
     Array.from(el.querySelectorAll<HTMLButtonElement>('button'))
-      .find((b) => b.textContent?.trim() === 'back')!
+      .find((b) => b.textContent?.trim().endsWith('back'))!
       .click();
     await fixture.whenStable();
 
