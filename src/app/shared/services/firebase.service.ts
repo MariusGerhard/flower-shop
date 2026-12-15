@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { initializeApp } from 'firebase/app';
 import {
@@ -29,6 +29,7 @@ import {
   onSnapshot,
   orderBy,
   query,
+  serverTimestamp,
   setDoc,
   updateDoc,
   where,
@@ -38,7 +39,7 @@ import { deleteObject, getDownloadURL, getStorage, ref } from 'firebase/storage'
 
 import { environment } from '../../../environments/environment';
 import { Bouquet, BouquetFilter, BouquetInput } from '../models/bouquet.model';
-import { Order } from '../models/order.model';
+import { Order, newestFirst } from '../models/order.model';
 import { UserModel } from '../models/user.model';
 import { UiService } from './ui.service';
 
@@ -58,6 +59,8 @@ const USERS = 'user';
 const BOUQUETS = 'bouquets';
 const ORDERS = 'order';
 const FLOWERS = 'flowers';
+/** Markers for deleted users, see firestore.rules */
+const BLOCKED = 'blocked';
 
 /** Live query as Observable. The Firestore document id is put into `id`. */
 function watch<T>(q: Query<DocumentData>): Observable<T[]> {
@@ -191,8 +194,15 @@ export class FirebaseService {
     return updateDoc(doc(this.db, USERS, id), value);
   }
 
+  /**
+   * Deletes the profile and locks the account out of registering and ordering again.
+   * The Firebase Auth account itself can only be deleted in the Firebase console.
+   */
   deleteUser(id: string): Promise<void> {
-    return deleteDoc(doc(this.db, USERS, id));
+    const batch = writeBatch(this.db);
+    batch.delete(doc(this.db, USERS, id));
+    batch.set(doc(this.db, BLOCKED, id), { blockedAt: serverTimestamp() });
+    return batch.commit();
   }
 
   // ---------- Bouquets ----------
@@ -244,13 +254,11 @@ export class FirebaseService {
   // ---------- Orders ----------
 
   watchOrders(): Observable<Order[]> {
-    return watch<Order>(query(collection(this.db, ORDERS), orderBy('orderDate', 'desc')));
+    return watch<Order>(collection(this.db, ORDERS)).pipe(map(newestFirst));
   }
 
   watchUserOrders(userId: string): Observable<Order[]> {
-    return watch<Order>(
-      query(collection(this.db, ORDERS), where('userId', '==', userId), orderBy('orderDate', 'desc')),
-    );
+    return watch<Order>(query(collection(this.db, ORDERS), where('userId', '==', userId))).pipe(map(newestFirst));
   }
 
   /** Saves the order and increments the order counter of the user (both or neither). */

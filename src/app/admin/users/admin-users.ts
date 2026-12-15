@@ -108,6 +108,11 @@ export class AdminUsers {
   private readonly paginator = viewChild(MatPaginator);
   private readonly sort = viewChild(MatSort);
 
+  /** Admins cannot change or delete themselves (also enforced by firestore.rules). */
+  protected isSelf(user: UserModel): boolean {
+    return user.id === this.firebase.profile()?.id;
+  }
+
   constructor() {
     effect(() => (this.dataSource.data = this.rows()));
     effect(() => {
@@ -134,7 +139,7 @@ export class AdminUsers {
   protected async onChangeRole(): Promise<void> {
     const user = this.selected();
     const role = this.newRole();
-    if (!user || !role) {
+    if (!user || !role || this.isSelf(user)) {
       return;
     }
     try {
@@ -147,7 +152,7 @@ export class AdminUsers {
   }
 
   protected async onDelete(user: UserModel): Promise<void> {
-    if (!confirm(this.t('adminUsers.confirmDelete', { name: `${user.firstName} ${user.lastName}` }))) {
+    if (this.isSelf(user) || !confirm(this.t('adminUsers.confirmDelete', { name: `${user.firstName} ${user.lastName}` }))) {
       return;
     }
     try {

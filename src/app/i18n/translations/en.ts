@@ -270,7 +270,7 @@ export const en = {
     updateFailed: 'Could not update {name}.',
     deleted: 'User was deleted',
     deleteFailed: 'Could not delete {name}.',
-    confirmDelete: 'Are you sure to delete {name}?',
+    confirmDelete: 'Are you sure to delete {name}? The account can no longer place orders afterwards.',
     loadFailed: 'Could not load users.',
     roles: {
       user: 'User',

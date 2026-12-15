@@ -269,7 +269,7 @@ export const de: Translations = {
     updateFailed: '{name} konnte nicht gespeichert werden.',
     deleted: 'Benutzer wurde gelöscht',
     deleteFailed: '{name} konnte nicht gelöscht werden.',
-    confirmDelete: 'Willst du {name} wirklich löschen?',
+    confirmDelete: 'Willst du {name} wirklich löschen? Das Konto kann danach nicht mehr bestellen.',
     loadFailed: 'Die Benutzer konnten nicht geladen werden.',
     roles: {
       user: 'Kunde',

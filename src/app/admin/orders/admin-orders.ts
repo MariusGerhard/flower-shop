@@ -10,7 +10,7 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { catchError, of } from 'rxjs';
 
-import { Order } from '../../shared/models/order.model';
+import { Order, orderSortValue } from '../../shared/models/order.model';
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { UiService } from '../../shared/services/ui.service';
 import { I18nPaginatorIntl } from '../../i18n/i18n-paginator-intl';
@@ -60,6 +60,7 @@ export class AdminOrders {
   private readonly sort = viewChild(MatSort);
 
   constructor() {
+    this.dataSource.sortingDataAccessor = orderSortValue;
     effect(() => (this.dataSource.data = this.orders() ?? []));
     effect(() => {
       this.dataSource.paginator = this.paginator() ?? null;

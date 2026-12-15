@@ -64,8 +64,8 @@
               <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef>{{ t('adminUsers.columnAction') }}</th>
                 <td mat-cell *matCellDef="let row" class="action-cell">
-                  <button matIconButton (click)="onEdit(row)" [attr.aria-label]="t('adminUsers.changeRole')"><mat-icon color="primary">edit</mat-icon></button>
-                  <button matIconButton (click)="onDelete(row)" [attr.aria-label]="t('adminUsers.deleteUser')"><mat-icon color="warn">delete</mat-icon></button>
+                  <button matIconButton [disabled]="isSelf(row)" (click)="onEdit(row)" [attr.aria-label]="t('adminUsers.changeRole')"><mat-icon [color]="isSelf(row) ? undefined : 'primary'">edit</mat-icon></button>
+                  <button matIconButton [disabled]="isSelf(row)" (click)="onDelete(row)" [attr.aria-label]="t('adminUsers.deleteUser')"><mat-icon [color]="isSelf(row) ? undefined : 'warn'">delete</mat-icon></button>
                 </td>
               </ng-container>
               <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

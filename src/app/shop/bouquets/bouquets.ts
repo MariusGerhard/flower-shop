@@ -24,6 +24,7 @@ import { I18nService } from '../../i18n/i18n.service';
 
 type Mode = 'search' | 'list' | 'detail' | 'order' | 'extras';
 
+// firestore.rules checks the total with the same values
 const EVENT_PRICE = 2.5;
 const MESSAGE_PRICE = 3;
 
@@ -140,7 +141,7 @@ export class Bouquets {
         bouquetId: bouquet.id,
         bouquetName: bouquet.name,
         price: this.totalPrice(),
-        orderDate: new Date().toDateString(),
+        orderDate: new Date().toISOString(),
         pickUpDate: pickUpDate.toDateString(),
         event: this.event(),
         message: this.message(),
