@@ -15,7 +15,7 @@ html {
     density: 0,
   ));
 
-  // Header, footer and side menu. The theme's dark blues are either pastel or glaring, hence an own one.
+  // Header and footer. The theme's dark blues are either pastel or glaring, hence an own one.
   --app-bar: light-dark(var(--mat-sys-primary), #23265e);
   --app-on-bar: light-dark(var(--mat-sys-on-primary), #e4e5ff);
   // The theme's light green is neon in dark mode, so highlighted text has its own
@@ -129,6 +129,18 @@ h1 {
   .fade-in,
   .fade-in mat-card.mat-mdc-card {
     animation: none;
+  }
+}
+
+/* ---------- Phones: paginator in one line, tabs without scrolling ---------- */
+@media (max-width: 599.98px) {
+  .mat-mdc-paginator .mat-mdc-paginator-page-size {
+    display: none;
+  }
+
+  .mat-mdc-tab.mat-mdc-tab {
+    min-width: 0;
+    padding: 0 12px;
   }
 }
 

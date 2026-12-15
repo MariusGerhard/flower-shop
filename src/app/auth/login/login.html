@@ -1,43 +1,57 @@
-<section class="fade-in">
-  <form class="col-center gap-sm" #f="ngForm" (ngSubmit)="onSubmit(f)">
-    <h1>{{ t('login.title') }}</h1>
-    @if (isLoading()) {
-      <mat-progress-bar mode="indeterminate" />
-    }
-    <mat-card class="content-card">
-      <mat-card-content class="col-center gap-sm">
-        <mat-form-field>
-          <mat-label>{{ t('login.email') }}</mat-label><mat-icon matIconPrefix>mail</mat-icon>
-          <input type="email" matInput ngModel name="email" email required #email="ngModel" autocomplete="email">
-          @if (email.hasError('required')) {
-            <mat-error>{{ t('common.fieldRequired') }}</mat-error>
-          } @else {
-            <mat-error>{{ t('common.emailInvalid') }}</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field>
-          <mat-label>{{ t('login.password') }}</mat-label><mat-icon matIconPrefix>lock</mat-icon>
-          <input type="password" matInput ngModel name="password" required autocomplete="current-password">
-          <mat-error>{{ t('common.fieldRequired') }}</mat-error>
-        </mat-form-field>
-        <button matButton="filled" type="submit" [disabled]="f.invalid || isLoading()"><mat-icon>login</mat-icon>{{ t('common.submit') }}</button>
-      </mat-card-content>
-    </mat-card>
-  </form>
-
-  <div class="col-center gap-sm">
-    <h1>{{ t('login.socialMedia') }}</h1>
-    <mat-card class="content-card">
-      <mat-card-content class="col-center gap-sm">
-        <button matButton="outlined" (click)="onLogin('Google')" [disabled]="isLoading()">{{ t('login.google') }}</button>
-        <button matButton="outlined" (click)="onLogin('Facebook')" [disabled]="isLoading()">{{ t('login.facebook') }}</button>
-      </mat-card-content>
-    </mat-card>
-    @if (isRegistrationOpen) {
-      <p>{{ t('login.noAccount') }} <a routerLink="/register">{{ t('login.here') }}</a></p>
+@if (waitingFor(); as provider) {
+  <section class="waiting fade-in" role="status">
+    <img class="adaptive-logo" src="assets/logos/logo_medium.png" width="261" height="100" alt="Flower Shop">
+    <mat-spinner diameter="48" [attr.aria-label]="t('login.signingIn')" />
+    @if (isAuth()) {
+      <h1>{{ t('login.signingIn') }}</h1>
     } @else {
-      <p>{{ t('auth.registrationClosed') }}</p>
+      <h1>{{ t('login.waitingTitle', { provider }) }}</h1>
+      <p>{{ t('login.waitingText', { provider }) }}</p>
+      <button matButton="text" type="button" (click)="showForm()"><mat-icon>arrow_back</mat-icon>{{ t('login.backToLogin') }}</button>
     }
-    <p>{{ t('login.forgotPassword') }} <a routerLink="/reset">{{ t('login.here') }}</a></p>
-  </div>
-</section>
+  </section>
+} @else {
+  <section class="fade-in">
+    <form class="col-center gap-sm" #f="ngForm" (ngSubmit)="onSubmit(f)">
+      <h1>{{ t('login.title') }}</h1>
+      @if (isLoading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+      <mat-card class="content-card">
+        <mat-card-content class="col-center gap-sm">
+          <mat-form-field>
+            <mat-label>{{ t('login.email') }}</mat-label><mat-icon matIconPrefix>mail</mat-icon>
+            <input type="email" matInput ngModel name="email" email required #email="ngModel" autocomplete="email">
+            @if (email.hasError('required')) {
+              <mat-error>{{ t('common.fieldRequired') }}</mat-error>
+            } @else {
+              <mat-error>{{ t('common.emailInvalid') }}</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ t('login.password') }}</mat-label><mat-icon matIconPrefix>lock</mat-icon>
+            <input type="password" matInput ngModel name="password" required autocomplete="current-password">
+            <mat-error>{{ t('common.fieldRequired') }}</mat-error>
+          </mat-form-field>
+          <button matButton="filled" type="submit" [disabled]="f.invalid || isLoading()"><mat-icon>login</mat-icon>{{ t('common.submit') }}</button>
+        </mat-card-content>
+      </mat-card>
+    </form>
+
+    <div class="col-center gap-sm">
+      <h1>{{ t('login.socialMedia') }}</h1>
+      <mat-card class="content-card">
+        <mat-card-content class="col-center gap-sm">
+          <button matButton="outlined" (click)="onLogin('Google')" [disabled]="isLoading()">{{ t('login.google') }}</button>
+          <button matButton="outlined" (click)="onLogin('Facebook')" [disabled]="isLoading()">{{ t('login.facebook') }}</button>
+        </mat-card-content>
+      </mat-card>
+      @if (isRegistrationOpen) {
+        <p>{{ t('login.noAccount') }} <a routerLink="/register">{{ t('login.here') }}</a></p>
+      } @else {
+        <p>{{ t('auth.registrationClosed') }}</p>
+      }
+      <p>{{ t('login.forgotPassword') }} <a routerLink="/reset">{{ t('login.here') }}</a></p>
+    </div>
+  </section>
+}

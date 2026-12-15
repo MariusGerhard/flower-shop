@@ -1,49 +1,56 @@
+<img class="logo adaptive-logo" src="assets/logos/logo_medium.png" alt="Flower Shop">
 <mat-nav-list>
-  <a mat-list-item routerLink="/" (click)="closeNav.emit()">
+  <a mat-list-item routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="closeNav.emit()">
     <mat-icon matListItemIcon>home</mat-icon>
     <span matListItemTitle>{{ t('nav.home') }}</span>
   </a>
   @if (isAuth()) {
-    <a mat-list-item routerLink="/shop" (click)="closeNav.emit()">
+    <a mat-list-item routerLink="/shop" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
       <mat-icon matListItemIcon>storefront</mat-icon>
       <span matListItemTitle>{{ t('nav.shop') }}</span>
     </a>
-    <a mat-list-item routerLink="/bouquets" (click)="closeNav.emit()">
+    <a mat-list-item routerLink="/bouquets" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
       <mat-icon matListItemIcon svgIcon="bouquet"></mat-icon>
       <span matListItemTitle>{{ t('nav.bouquets') }}</span>
     </a>
-    <a mat-list-item routerLink="/flowers" (click)="closeNav.emit()">
+    <a mat-list-item routerLink="/flowers" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
       <mat-icon matListItemIcon svgIcon="flower"></mat-icon>
       <span matListItemTitle>{{ t('nav.customBouquets') }}</span>
     </a>
-    <a mat-list-item routerLink="/profile" (click)="closeNav.emit()">
+    <a mat-list-item routerLink="/profile" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
       <mat-icon matListItemIcon>account_circle</mat-icon>
       <span matListItemTitle>{{ t('nav.profile') }}</span>
     </a>
-    <a mat-list-item routerLink="/orders" (click)="closeNav.emit()">
+    <a mat-list-item routerLink="/orders" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
       <mat-icon matListItemIcon>receipt_long</mat-icon>
       <span matListItemTitle>{{ t('nav.myOrders') }}</span>
     </a>
     @if (isAdmin()) {
-      <a mat-list-item routerLink="/control" (click)="closeNav.emit()">
+      <mat-divider />
+      <a mat-list-item routerLink="/control" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
         <mat-icon matListItemIcon>settings</mat-icon>
         <span matListItemTitle>{{ t('nav.adminControl') }}</span>
       </a>
     }
-    <button mat-list-item type="button" (click)="onLogout()">
-      <mat-icon matListItemIcon>logout</mat-icon>
-      <span matListItemTitle>{{ t('nav.logout') }}</span>
-    </button>
   } @else {
-    <a mat-list-item routerLink="/login" (click)="closeNav.emit()">
+    <a mat-list-item routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
       <mat-icon matListItemIcon>login</mat-icon>
       <span matListItemTitle>{{ t('nav.login') }}</span>
     </a>
     @if (isRegistrationOpen) {
-      <a mat-list-item routerLink="/register" (click)="closeNav.emit()">
+      <a mat-list-item routerLink="/register" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav.emit()">
         <mat-icon matListItemIcon>person_add</mat-icon>
         <span matListItemTitle>{{ t('nav.register') }}</span>
       </a>
     }
   }
 </mat-nav-list>
+@if (isAuth()) {
+  <mat-nav-list class="logout">
+    <mat-divider />
+    <button mat-list-item type="button" (click)="onLogout()">
+      <mat-icon matListItemIcon>logout</mat-icon>
+      <span matListItemTitle>{{ t('nav.logout') }}</span>
+    </button>
+  </mat-nav-list>
+}

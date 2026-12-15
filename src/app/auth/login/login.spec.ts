@@ -15,6 +15,8 @@ describe('Login', () => {
     input.value = value;
     input.dispatchEvent(new Event('input'));
   };
+  const button = (text: string) =>
+    Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) => b.textContent?.includes(text))!;
   const submitButton = () => el.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 
   beforeEach(async () => {
@@ -70,12 +72,47 @@ describe('Login', () => {
   });
 
   it('uses the matching social login', async () => {
-    const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('button'));
-    buttons.find((b) => b.textContent?.includes('Google'))!.click();
-    buttons.find((b) => b.textContent?.includes('Facebook'))!.click();
+    button('Google').click();
+    await fixture.whenStable();
+    button('Facebook').click();
     await fixture.whenStable();
 
     expect(firebase.loginGoogle).toHaveBeenCalledOnce();
     expect(firebase.loginFacebook).toHaveBeenCalledOnce();
+  });
+
+  it('replaces the form while the Google window is open', async () => {
+    let fail!: (err: Error) => void;
+    firebase.loginGoogle.mockReturnValue(new Promise((_, reject) => (fail = reject)));
+    button('Google').click();
+    await fixture.whenStable();
+    expect(el.querySelector('form')).toBeNull();
+    expect(el.querySelector('.waiting')).not.toBeNull();
+
+    // Logged in, but the shop is still loading: there is no way back any more
+    firebase.authUser.set({ uid: 'auth-1' });
+    await fixture.whenStable();
+    expect(el.querySelector('form')).toBeNull();
+    expect(el.querySelector('button')).toBeNull();
+
+    fail(new Error('offline'));
+    await vi.waitFor(() => expect(el.querySelector('form')).not.toBeNull());
+  });
+
+  it('ignores an abandoned login window after going back', async () => {
+    let failFirst!: (err: Error) => void;
+    firebase.loginGoogle.mockReturnValueOnce(new Promise((_, reject) => (failFirst = reject)));
+    button('Google').click();
+    await fixture.whenStable();
+    el.querySelector<HTMLButtonElement>('.waiting button')!.click();
+    await fixture.whenStable();
+    expect(el.querySelector('form')).not.toBeNull();
+
+    firebase.loginGoogle.mockReturnValueOnce(new Promise(() => {}));
+    button('Google').click();
+    await fixture.whenStable();
+    failFirst(new Error('closed'));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(el.querySelector('.waiting')).not.toBeNull();
   });
 });

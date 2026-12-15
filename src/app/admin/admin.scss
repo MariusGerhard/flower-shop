@@ -10,12 +10,12 @@ h1 {
 
 mat-progress-bar {
   width: 100%;
-  max-width: 500px;
+  max-width: 700px;
 }
 
 mat-card {
   width: calc(100% - 40px);
-  max-width: 500px;
+  max-width: 700px;
   margin-bottom: 10px;
 }
 
@@ -33,6 +33,8 @@ mat-form-field {
 
 .search-button {
   width: 250px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 table {
@@ -47,6 +49,84 @@ table {
   white-space: nowrap;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .crimson {
+  overflow-wrap: anywhere;
   color: var(--app-flower-red);
+}
+
+// Phones: a table is too wide, so every row becomes an entry with two lines
+@media (max-width: 599.98px) {
+  mat-card {
+    width: calc(100% - 16px);
+  }
+
+  mat-card-content {
+    padding: 12px 8px;
+  }
+
+  // Grid, so that the <tbody> (created by Material, out of reach for these styles) takes the full width
+  .mat-mdc-table.mat-mdc-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mat-mdc-header-row {
+    display: none;
+  }
+
+  .mat-mdc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title value'
+      'info extra';
+    align-items: center;
+    gap: 2px 8px;
+    height: auto;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .mat-mdc-cell {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .title {
+    grid-area: title;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .value {
+    grid-area: value;
+    text-align: end;
+  }
+
+  .info {
+    grid-area: info;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .extra {
+    grid-area: extra;
+    text-align: end;
+  }
+
+  // Replaces the column header where the value alone would not be clear
+  [data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  // Lines the icons up with the text above
+  .action-cell {
+    margin-right: -12px;
+  }
 }
