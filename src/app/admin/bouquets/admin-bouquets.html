@@ -62,7 +62,7 @@
               <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef>{{ t('adminBouquets.columnAction') }}</th>
                 <td mat-cell *matCellDef="let row" class="action-cell extra">
-                  @if (row.path) {
+                  @if (hasPictureStorage && row.path) {
                     <button matIconButton [matTooltip]="t('adminBouquets.showPicture')" [attr.aria-label]="t('adminBouquets.showPicture')" (click)="showPicture(row)"><mat-icon>photo_camera</mat-icon></button>
                     <button matIconButton [matTooltip]="t('adminBouquets.removePicture')" [attr.aria-label]="t('adminBouquets.removePicture')" (click)="deletePicture(row)"><mat-icon>hide_image</mat-icon></button>
                   }

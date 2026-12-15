@@ -15,6 +15,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { catchError, of, switchMap, tap } from 'rxjs';
 
 import { Bouquet, BouquetFilter, BouquetInput } from '../../shared/models/bouquet.model';
+import { PICTURE_STORAGE_AVAILABLE } from '../../shared/picture-storage';
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { UiService } from '../../shared/services/ui.service';
 import { I18nPaginatorIntl } from '../../i18n/i18n-paginator-intl';
@@ -53,6 +54,7 @@ export class AdminBouquets {
   protected readonly mode = signal<Mode>('list');
   protected readonly isLoading = signal(true);
   protected readonly editing = signal<Bouquet | null>(null);
+  protected readonly hasPictureStorage = PICTURE_STORAGE_AVAILABLE;
   protected readonly pictureUrl = signal<string | null>(null);
 
   /** Filter null = all bouquets. Wrapped in an object, so that loading the same filter again also reloads. */
