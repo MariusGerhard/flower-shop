@@ -66,7 +66,7 @@ browser language is used. Texts live in `src/app/i18n/translations/en.ts` and `d
 ## Legal texts
 
 The shop is a demo: `DemoNotice` says so on the home page, at registration and when ordering, and search engines are
-kept out (`index.html`, `firebase.json`). The contact details for the legal notice and the privacy policy are in `src/app/shared/operator.ts`. Update
+kept out (`index.html`, `firebase.json`, AI services in `public/robots.txt`). The contact details for the legal notice and the privacy policy are in `src/app/shared/operator.ts`. Update
 `src/app/privacy/privacy.html` (both languages) whenever the shop stores new data or uses another service.
 
 ## Structure
