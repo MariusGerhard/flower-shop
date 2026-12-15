@@ -69,13 +69,40 @@ body {
   text-align: center;
 }
 
-/* ---------- Page enter animation: subtle fade with animate.css ---------- */
+/* ---------- Enter animations: fadeIn from animate.css plus a small upward move ---------- */
+/* animate.css' own fadeInUp moves by the full height of the element, which is too much for cards */
+@keyframes rise {
+  from {
+    translate: 0 16px;
+  }
+}
+
+/* "backwards", not "both": nothing stays on the element once the animation is over */
 .fade-in {
-  animation: fadeIn 0.35s ease-out both;
+  animation: fadeIn 0.3s ease-out backwards;
+}
+
+/* Cards also animate when they appear later, e.g. loaded lists or the next step of an order */
+.fade-in mat-card {
+  animation:
+    fadeIn 0.45s ease-out backwards,
+    rise 0.45s cubic-bezier(0.2, 0, 0, 1) backwards;
+
+  // One after the other, but nobody waits for the end of a long list
+  @for $i from 2 through 6 {
+    &:nth-child(#{$i}) {
+      animation-delay: ($i - 1) * 60ms;
+    }
+  }
+
+  &:nth-child(n + 7) {
+    animation-delay: 300ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in {
+  .fade-in,
+  .fade-in mat-card.mat-mdc-card {
     animation: none;
   }
 }
