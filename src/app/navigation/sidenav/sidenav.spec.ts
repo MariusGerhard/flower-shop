@@ -36,7 +36,7 @@ describe('Sidenav', () => {
 
     const closed = vi.fn();
     fixture.componentInstance.closeNav.subscribe(closed);
-    el.querySelector('button')!.click();
+    el.querySelector<HTMLButtonElement>('button.logout')!.click();
     await fixture.whenStable();
 
     expect(firebase.logoutUser).toHaveBeenCalledOnce();

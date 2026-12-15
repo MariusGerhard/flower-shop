@@ -54,6 +54,7 @@ export const en = {
     openMenu: 'Open menu',
   },
   footer: {
+    version: 'Version {version}',
     rights: 'Marius Gerhard. All rights reserved.',
     legalNotice: 'Legal Notice',
     privacy: 'Privacy Policy',
@@ -69,6 +70,14 @@ export const en = {
     registrationClosed: 'New accounts are not available at the moment.',
     completeProfile: 'Please complete your profile first',
     profileCompleted: 'Your profile is complete. Enjoy browsing!',
+  },
+  install: {
+    title: 'Flower Shop as an app',
+    text: 'Install the shop on your device and open it with its own icon.',
+    ios: 'To add the shop to your home screen, tap "Share" in the browser and then "Add to Home Screen".',
+    install: 'Install',
+    hide: 'Hide',
+    menu: 'Install app',
   },
   demo: {
     title: 'Demo only:',

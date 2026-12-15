@@ -16,6 +16,13 @@ describe('Footer', () => {
     expect(fixture.nativeElement.querySelector('a[href="/notice"]')).not.toBeNull();
   });
 
+  it('shows the version', async () => {
+    const fixture = TestBed.createComponent(Footer);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.version').textContent).toMatch(/^v\d+\.\d+\.\d+$/);
+  });
+
   it('hides the link while the legal notice is shown', async () => {
     const fixture = TestBed.createComponent(Footer);
     await fixture.whenStable();

@@ -1,0 +1,15 @@
+@if (app.isHintVisible()) {
+  <aside class="hint" [attr.aria-label]="t('install.title')">
+    <img src="/icons/icon-192.png" width="48" height="48" alt="">
+    <div>
+      <b>{{ t('install.title') }}</b>
+      <p>{{ app.way() === 'ios' ? t('install.ios') : t('install.text') }}</p>
+      <div class="buttons">
+        @if (app.way() === 'prompt') {
+          <button matButton="filled" type="button" (click)="app.install()">{{ t('install.install') }}</button>
+        }
+        <button matButton="text" type="button" (click)="app.hideHint()">{{ t('install.hide') }}</button>
+      </div>
+    </div>
+  </aside>
+}

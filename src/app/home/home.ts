@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 
 import { DemoNotice } from '../shared/demo-notice/demo-notice';
+import { InstallHint } from '../shared/install-hint/install-hint';
 import { HeaderTitleService } from '../shared/services/header-title.service';
 import { I18nService } from '../i18n/i18n.service';
 import { REGISTRATION_OPEN } from '../shared/registration';
 
 @Component({
   selector: 'app-home',
-  imports: [DemoNotice, RouterLink, MatCardModule],
+  imports: [DemoNotice, InstallHint, RouterLink, MatCardModule],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
