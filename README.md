@@ -37,6 +37,10 @@ The rules in `firestore.rules` and `storage.rules` protect the data; the `adminG
 - Customers read and edit their own profile (not role or email) and read and create their own orders.
 - Signed-in users read bouquets, flowers and pictures. Only admins change them.
 - Admins (`role: 'admin'` in `user/{uid}`) see and manage everything. The document id must be the Firebase Auth uid.
+- Admins cannot change their own role or delete themselves.
+- Deleting a user in the app removes the profile and creates `blocked/{uid}`, so the account cannot order again.
+  The login itself can only be deleted in the Firebase console.
+- The price of an order must match the bouquet plus extras. Change the prices in `bouquets.ts` and `firestore.rules` together.
 - `employee` currently has the same rights as a normal customer.
 
 ## Languages (German / English)

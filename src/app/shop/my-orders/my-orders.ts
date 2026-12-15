@@ -14,7 +14,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { catchError, of, switchMap } from 'rxjs';
 
 import { AutofocusDirective } from '../../shared/directives/autofocus.directive';
-import { Order, orderEventLabel } from '../../shared/models/order.model';
+import { Order, orderEventLabel, orderSortValue } from '../../shared/models/order.model';
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
 import { UiService } from '../../shared/services/ui.service';
@@ -76,6 +76,7 @@ export class MyOrders {
 
   constructor() {
     inject(HeaderTitleService).setTitle('titles.myOrders');
+    this.dataSource.sortingDataAccessor = orderSortValue;
     effect(() => (this.dataSource.data = this.orders() ?? []));
     effect(() => {
       this.dataSource.paginator = this.paginator() ?? null;

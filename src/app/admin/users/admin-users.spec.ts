@@ -99,4 +99,19 @@ describe('AdminUsers', () => {
     await component['onDelete'](anna);
     expect(firebase.deleteUser).toHaveBeenCalledWith('u1');
   });
+
+  it('does not let admins change or delete themselves', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    confirm.mockClear();
+    firebase.profile.set(cara);
+
+    component['onEdit'](cara);
+    component['newRole'].set('User');
+    await component['onChangeRole']();
+    await component['onDelete'](cara);
+
+    expect(firebase.updateUser).not.toHaveBeenCalled();
+    expect(firebase.deleteUser).not.toHaveBeenCalled();
+    expect(confirm).not.toHaveBeenCalled();
+  });
 });
