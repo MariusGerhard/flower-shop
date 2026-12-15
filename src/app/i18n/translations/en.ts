@@ -46,6 +46,8 @@ export const en = {
     adminControl: 'Admin Control',
     profile: 'Profile',
     myOrders: 'My Orders',
+    orders: 'Orders',
+    quickAccess: 'Quick access',
     login: 'Login',
     register: 'Register',
     logout: 'Logout',

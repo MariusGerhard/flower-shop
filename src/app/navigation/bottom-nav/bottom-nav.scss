@@ -1,0 +1,38 @@
+nav {
+  display: flex;
+  // Keeps clear of the home indicator of phones without a button
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  background: var(--mat-sys-surface-container);
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+a {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+mat-icon {
+  box-sizing: content-box;
+  padding: 4px 18px;
+  border-radius: 16px;
+  transition: background-color 0.2s;
+}
+
+.active {
+  color: var(--mat-sys-on-surface);
+  font-weight: 700;
+
+  mat-icon {
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+  }
+}

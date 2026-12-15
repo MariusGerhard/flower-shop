@@ -1,11 +1,14 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { DateAdapter } from '@angular/material/core';
 import { MatIconRegistry } from '@angular/material/icon';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenavContent, MatSidenavModule } from '@angular/material/sidenav';
+import { filter } from 'rxjs';
 
 import { I18nService } from './i18n/i18n.service';
+import { BottomNav } from './navigation/bottom-nav/bottom-nav';
 import { Footer } from './navigation/footer/footer';
 import { Header } from './navigation/header/header';
 import { Sidenav } from './navigation/sidenav/sidenav';
@@ -13,12 +16,22 @@ import { FirebaseService } from './shared/services/firebase.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MatSidenavModule, Header, Sidenav, Footer],
+  imports: [RouterOutlet, MatSidenavModule, Header, Sidenav, Footer, BottomNav],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
+  private readonly content = viewChild(MatSidenavContent);
+
   constructor() {
+    // The content of the side menu scrolls, not the window, so the router cannot reset the position itself
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.content()?.scrollTo({ top: 0 }));
+
     // Starts the auth listener as soon as the app boots
     inject(FirebaseService);
 
