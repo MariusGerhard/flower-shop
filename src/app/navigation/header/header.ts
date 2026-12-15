@@ -8,6 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { I18nService } from '../../i18n/i18n.service';
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
+import { REGISTRATION_OPEN } from '../../shared/registration';
 
 @Component({
   selector: 'app-header',
@@ -23,6 +24,7 @@ export class Header {
   readonly toggleNav = output<void>();
 
   protected readonly title = inject(HeaderTitleService).title;
+  protected readonly isRegistrationOpen = REGISTRATION_OPEN;
   protected readonly isAuth = this.firebase.isAuth;
   protected readonly isAdmin = this.firebase.isAdmin;
 

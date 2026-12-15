@@ -51,8 +51,10 @@ const order = (uid, overrides = {}) => ({
 });
 
 let env;
-const firestore = (uid) =>
-  (uid ? env.authenticatedContext(uid, { email: mail(uid) }) : env.unauthenticatedContext()).firestore();
+/** Same rules, but with registration switched on, so its checks stay tested while it is off. */
+let openEnv;
+const firestore = (uid, testEnv = env) =>
+  (uid ? testEnv.authenticatedContext(uid, { email: mail(uid) }) : testEnv.unauthenticatedContext()).firestore();
 const storage = (uid) =>
   (uid ? env.authenticatedContext(uid, { email: mail(uid) }) : env.unauthenticatedContext()).storage();
 
@@ -66,16 +68,23 @@ function placeOrder(uid, overrides) {
 }
 
 before(async () => {
+  const rules = readFileSync('firestore.rules', 'utf8');
+  openEnv = await initializeTestEnvironment({
+    projectId: 'demo-flower-shop-open',
+    firestore: { rules: rules.replace(/(function registrationOpen\(\) \{\s*return )false/, '$1true') },
+  });
   env = await initializeTestEnvironment({
     projectId: 'demo-flower-shop',
-    firestore: { rules: readFileSync('firestore.rules', 'utf8') },
+    firestore: { rules },
     storage: { rules: readFileSync('storage.rules', 'utf8') },
   });
 });
 
-after(() => env.cleanup());
+after(() => Promise.all([env.cleanup(), openEnv.cleanup()]));
 
 beforeEach(async () => {
+  await openEnv.clearFirestore();
+  await openEnv.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'blocked/gone'), { blockedAt: new Date() }));
   await env.clearFirestore();
   await env.withSecurityRulesDisabled(async (context) => {
     const db = context.firestore();
@@ -108,8 +117,12 @@ describe('profiles', () => {
     await assertSucceeds(getDocs(collection(firestore('admin'), 'user')));
   });
 
-  it('new users create exactly their own profile with the role user', async () => {
-    const create = (uid, id, overrides) => setDoc(doc(firestore(uid), 'user', id), profile(id, overrides));
+  it('nobody can create a profile while registration is closed', async () => {
+    await assertFails(setDoc(doc(firestore('new'), 'user/new'), profile('new')));
+  });
+
+  it('if open: new users create exactly their own profile with the role user', async () => {
+    const create = (uid, id, overrides) => setDoc(doc(firestore(uid, openEnv), 'user', id), profile(id, overrides));
     await assertFails(create('new', 'new', { role: 'admin' }));
     await assertFails(create('new', 'other'));
     await assertFails(create('new', 'new', { email: 'someone@example.test' }));
@@ -118,8 +131,8 @@ describe('profiles', () => {
     await assertSucceeds(create('new', 'new'));
   });
 
-  it('accounts without an email address (Facebook) can create a profile', async () => {
-    const db = env.authenticatedContext('fb').firestore();
+  it('if open: accounts without an email address (Facebook) can create a profile', async () => {
+    const db = openEnv.authenticatedContext('fb').firestore();
     await assertFails(setDoc(doc(db, 'user/fb'), profile('fb')));
     await assertSucceeds(setDoc(doc(db, 'user/fb'), profile('fb', { email: '' })));
   });
@@ -128,7 +141,7 @@ describe('profiles', () => {
     await assertSucceeds(getDoc(doc(firestore('gone'), 'blocked/gone')));
     await assertSucceeds(getDoc(doc(firestore('anna'), 'blocked/anna')));
     await assertFails(getDoc(doc(firestore('anna'), 'blocked/gone')));
-    await assertFails(setDoc(doc(firestore('gone'), 'user/gone'), profile('gone')));
+    await assertFails(setDoc(doc(firestore('gone', openEnv), 'user/gone'), profile('gone')));
     await assertFails(deleteDoc(doc(firestore('gone'), 'blocked/gone')));
   });
 

@@ -33,7 +33,11 @@
         <button matButton="filled" color="primary" (click)="onLogin('Facebook')" [disabled]="isLoading()">{{ t('login.facebook') }}</button>
       </mat-card-content>
     </mat-card>
-    <p>{{ t('login.noAccount') }} <a routerLink="/register">{{ t('login.here') }}</a></p>
+    @if (isRegistrationOpen) {
+      <p>{{ t('login.noAccount') }} <a routerLink="/register">{{ t('login.here') }}</a></p>
+    } @else {
+      <p>{{ t('auth.registrationClosed') }}</p>
+    }
     <p>{{ t('login.forgotPassword') }} <a routerLink="/reset">{{ t('login.here') }}</a></p>
   </div>
 </section>

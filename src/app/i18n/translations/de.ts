@@ -33,6 +33,7 @@ export const de: Translations = {
     control: 'Verwaltung',
     legalNotice: 'Impressum',
     conditions: 'AGB',
+    privacy: 'Datenschutz',
   },
   nav: {
     home: 'Start',
@@ -52,6 +53,7 @@ export const de: Translations = {
   footer: {
     rights: 'Marius Gerhard. Alle Rechte vorbehalten.',
     legalNotice: 'Impressum',
+    privacy: 'Datenschutz',
   },
   auth: {
     accountCreated: 'Konto erstellt. Du bist angemeldet.',
@@ -61,8 +63,13 @@ export const de: Translations = {
     logoutSuccessful: 'Du bist abgemeldet',
     pleaseLogin: 'Bitte melde dich zuerst an',
     adminOnly: 'Dieser Bereich ist nur für Admins',
+    registrationClosed: 'Neue Konten sind zurzeit nicht möglich.',
     completeProfile: 'Bitte ergänze zuerst dein Profil',
     profileCompleted: 'Dein Profil ist vollständig. Viel Spaß beim Stöbern!',
+  },
+  demo: {
+    title: 'Nur eine Demo:',
+    text: 'Dieser Shop verkauft nichts. Bestellungen werden nicht geliefert und kosten nichts.',
   },
   home: {
     card1Before: 'Das ',
@@ -112,6 +119,8 @@ export const de: Translations = {
     ageHint: 'Du musst mindestens 16 Jahre alt sein',
     agree: 'Ich stimme den',
     terms: 'AGB zu',
+    privacyHint: 'Wie wir deine Daten verarbeiten, steht in der',
+    privacyLink: 'Datenschutzerklärung',
   },
   reset: {
     title: 'Flower-Shop-Passwort zurücksetzen',
@@ -287,11 +296,10 @@ export const de: Translations = {
     providedBy: 'Der Dienst',
     providedBy2: 'wird angeboten von:',
     postalAddress: 'Postanschrift:',
-    phone: 'Telefon:',
-    fax: 'Fax:',
     email: 'E-Mail:',
     lookInto: 'Siehe auch:',
     terms: 'Allgemeine Geschäftsbedingungen',
+    incomplete: 'Die Kontaktdaten sind noch nicht vollständig.',
   },
   terms: {
     backToRegister: 'Zurück zur Registrierung',

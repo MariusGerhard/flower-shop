@@ -1,0 +1,195 @@
+<section class="col-center fade-in">
+  <h1>{{ t('titles.privacy') }}</h1>
+  <mat-card class="text-card">
+    <mat-card-content>
+      @if (i18n.lang() === 'de') {
+        <p>Hier erfährst du, welche Daten der Flower Shop verarbeitet, wofür und welche Rechte du hast.</p>
+        <p>
+          <b>Der Shop ist eine Demo.</b> Es wird nichts verkauft oder geliefert. Neue Konten sind zurzeit nicht
+          möglich, die Abschnitte 3 bis 5 betreffen deshalb nur bestehende Konten.
+        </p>
+
+        <h2>1. Verantwortlich</h2>
+        <ng-container [ngTemplateOutlet]="contact" />
+
+        <h2>2. Beim Aufruf der Seite</h2>
+        <p>
+          Die Seite liegt bei Firebase Hosting, einem Dienst von Google. Beim Aufruf wird deine IP-Adresse verarbeitet,
+          damit die Seite ausgeliefert und Missbrauch erkannt werden kann. Google speichert sie nach eigenen Angaben
+          einige Monate. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb
+          (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+
+        <h2>3. Konto und Anmeldung</h2>
+        <p>Für ein Konto verarbeiten wir:</p>
+        <ul>
+          <li>Anrede, Vorname, Nachname und E-Mail-Adresse</li>
+          <li>dein Geburtsdatum, um das Mindestalter von 16 Jahren zu prüfen</li>
+          <li>dein Passwort, das nur Firebase verarbeitet und das wir nicht sehen können</li>
+          <li>deine Rolle im Shop und die Anzahl deiner Bestellungen</li>
+        </ul>
+        <p>
+          Firebase Authentication verarbeitet bei der Anmeldung außerdem deine IP-Adresse und Angaben zum Browser, um
+          Missbrauch zu verhindern. Die IP-Adressen bleiben dort laut Google einige Wochen gespeichert. Rechtsgrundlage
+          ist der Vertrag über dein Konto (Art. 6 Abs. 1 lit. b DSGVO), für die Sicherheit unser berechtigtes Interesse
+          (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+
+        <h2>4. Anmeldung mit Google oder Facebook</h2>
+        <p>
+          Wenn du dich so anmeldest, erhalten wir von Google oder Meta deinen Namen, deine E-Mail-Adresse und
+          gegebenenfalls die Adresse deines Profilbilds. Der Anbieter erfährt, dass du dich beim Flower Shop anmeldest.
+          Du kannst stattdessen immer E-Mail und Passwort verwenden.
+        </p>
+        <p>
+          Je nach Gerät lädt die Anmeldefunktion schon beim Öffnen der Seite ein Skript von apis.google.com. Dabei wird
+          deine IP-Adresse an Google übertragen, auch wenn du dich nicht mit Google anmeldest.
+        </p>
+
+        <h2>5. Bestellungen</h2>
+        <p>
+          Zu einer Bestellung speichern wir deinen Namen, den Strauß, den Preis, das Bestell- und Abholdatum sowie, wenn
+          du sie angibst, den Anlass und den Text der Grußkarte. Das brauchen wir, um dir den Ablauf einer Bestellung zu
+          zeigen (Art. 6 Abs. 1 lit. b DSGVO). Die Bestellung wird nicht ausgeführt. Schreibe bitte keine vertraulichen Angaben in die Grußkarte.
+        </p>
+
+        <h2>6. Speicher in deinem Browser</h2>
+        <p>
+          Wir verwenden keine Werbung und keine Analyse-Werkzeuge. In deinem Browser speichern wir nur, was der Shop
+          braucht: deine gewählte Sprache, deine Anmeldung, damit du angemeldet bleibst, und einen Zeitstempel, wenn die
+          Seite nach einem Update neu geladen wird. Bei der Anmeldung mit Google oder Facebook können diese Anbieter
+          eigene Cookies setzen.
+        </p>
+
+        <h2>7. Wer die Daten erhält</h2>
+        <p>
+          Zugriff auf Konten und Bestellungen haben nur die Administratoren des Shops. Technisch verarbeitet Google die
+          Daten für uns mit Firebase. Wir geben deine Daten nicht zu Werbezwecken weiter.
+        </p>
+
+        <h2>8. Wo die Daten liegen</h2>
+        <p>
+          Profile und Bestellungen liegen in einer Datenbank in der Europäischen Union. Die Anmeldedaten verarbeitet
+          Firebase Authentication ausschließlich in den USA. Google ist nach eigenen Angaben unter dem
+          EU-US-Datenschutzrahmen (Data Privacy Framework) zertifiziert.
+        </p>
+
+        <h2>9. Wie lange wir speichern</h2>
+        <p>
+          Konto und Bestellungen speichern wir, bis du die Löschung verlangst oder wir sie für die Demo nicht
+          mehr brauchen. Gelöschte Anmeldedaten entfernt Google innerhalb
+          von 180 Tagen auch aus den Sicherungen. Sperrt ein Administrator ein Konto, bleiben dessen technische Kennung
+          und der Zeitpunkt gespeichert, damit die Sperre wirkt.
+        </p>
+
+        <h2>10. Deine Rechte</h2>
+        <p>
+          Du kannst Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und die Herausgabe deiner Daten
+          verlangen. Einer Verarbeitung aufgrund berechtigter Interessen kannst du widersprechen. Name, Anrede und
+          Geburtsdatum änderst du selbst in deinem Profil, für alles andere schreib uns. Du kannst dich außerdem bei
+          einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort.
+        </p>
+        <p>Eine automatisierte Entscheidungsfindung oder Profilbildung findet nicht statt.</p>
+        <p>Stand: Dezember 2026</p>
+      } @else {
+        <p>This page explains which data the Flower Shop processes, what for, and which rights you have.</p>
+        <p>
+          <b>The shop is a demo.</b> Nothing is sold or delivered. New accounts are not available at the moment, so
+          sections 3 to 5 only concern existing accounts.
+        </p>
+
+        <h2>1. Controller</h2>
+        <ng-container [ngTemplateOutlet]="contact" />
+
+        <h2>2. When you visit the site</h2>
+        <p>
+          The site is hosted on Firebase Hosting, a Google service. Your IP address is processed to deliver the site and
+          to detect abuse. According to Google it is kept for a few months. The legal basis is our legitimate interest
+          in running the site securely (Art. 6(1)(f) GDPR).
+        </p>
+
+        <h2>3. Account and login</h2>
+        <p>For an account we process:</p>
+        <ul>
+          <li>salutation, first name, last name and email address</li>
+          <li>your date of birth, to check the minimum age of 16</li>
+          <li>your password, which only Firebase processes and we cannot see</li>
+          <li>your role in the shop and the number of your orders</li>
+        </ul>
+        <p>
+          When you log in, Firebase Authentication also processes your IP address and browser details to prevent abuse.
+          According to Google, these IP addresses are kept for a few weeks. The legal basis is the contract for your
+          account (Art. 6(1)(b) GDPR) and, for security, our legitimate interest (Art. 6(1)(f) GDPR).
+        </p>
+
+        <h2>4. Login with Google or Facebook</h2>
+        <p>
+          If you log in this way, Google or Meta gives us your name, your email address and, where available, the
+          address of your profile picture. The provider learns that you log in to the Flower Shop. You can always use
+          email and password instead.
+        </p>
+        <p>
+          Depending on your device, the login function loads a script from apis.google.com as soon as the site opens.
+          This sends your IP address to Google, even if you do not log in with Google.
+        </p>
+
+        <h2>5. Orders</h2>
+        <p>
+          For an order we store your name, the bouquet, the price, the order and pick-up dates and, if you enter them,
+          the occasion and the text of the greetings card. We need this to show you how an order works (Art. 6(1)(b) GDPR). The order is not
+          carried out. Please
+          do not write confidential information on the greetings card.
+        </p>
+
+        <h2>6. Storage in your browser</h2>
+        <p>
+          We use no advertising and no analytics tools. We only store what the shop needs in your browser: the language
+          you chose, your login, so that you stay logged in, and a timestamp when the page reloads after an update. If
+          you log in with Google or Facebook, these providers may set their own cookies.
+        </p>
+
+        <h2>7. Who receives the data</h2>
+        <p>
+          Only the administrators of the shop can access accounts and orders. Google processes the data for us with
+          Firebase. We do not pass on your data for advertising.
+        </p>
+
+        <h2>8. Where the data is stored</h2>
+        <p>
+          Profiles and orders are stored in a database in the European Union. Firebase Authentication processes login
+          data only in the United States. Google states that it is certified under the EU-US Data Privacy Framework.
+        </p>
+
+        <h2>9. How long we keep it</h2>
+        <p>
+          We keep your account and orders until you ask us to delete them or we no longer need them for the demo. Google removes deleted login data from its backups within 180 days. If an
+          administrator blocks an account, its technical id and the time are kept so that the block works.
+        </p>
+
+        <h2>10. Your rights</h2>
+        <p>
+          You can request access, correction, deletion, restriction of processing and a copy of your data. You can object
+          to processing based on legitimate interests. You can change your name, salutation and date of birth in your
+          profile; for everything else, write to us. You can also complain to a data protection authority, for example
+          where you live.
+        </p>
+        <p>There is no automated decision-making or profiling.</p>
+        <p>Last updated: December 2026</p>
+      }
+      <a routerLink="/notice">{{ t('legal.title') }}</a>
+    </mat-card-content>
+  </mat-card>
+</section>
+
+<ng-template #contact>
+  @if (isIncomplete) {
+    <p class="incomplete">{{ t('legal.incomplete') }}</p>
+  }
+  <p>
+    {{ operator.name }}<br>
+    @if (operator.street) { {{ operator.street }}<br> }
+    @if (operator.city) { {{ operator.city }}<br> }
+    @if (operator.country) { {{ operator.country }}<br> }
+    @if (operator.email) { {{ t('legal.email') }} <a [href]="'mailto:' + operator.email">{{ operator.email }}</a> }
+  </p>
+</ng-template>

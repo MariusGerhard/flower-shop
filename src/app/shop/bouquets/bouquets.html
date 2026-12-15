@@ -86,6 +86,7 @@
 
     @case ('order') {
       <h1>{{ t('bouquets.order') }}</h1>
+      <app-demo-notice />
       @if (isOrdering()) {
         <mat-progress-bar mode="indeterminate" />
       }

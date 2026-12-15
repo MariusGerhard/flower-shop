@@ -13,6 +13,11 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/user/$(request.auth.uid)).data.get('role', '') == 'admin';
     }
 
+    // Off, because the shop is a demo. See src/app/shared/registration.ts for how to open it again.
+    function registrationOpen() {
+      return false;
+    }
+
     function shortText(value, max) {
       return value is string && value.size() <= max;
     }
@@ -35,7 +40,8 @@ service cloud.firestore {
       allow read: if isOwner() || isAdmin();
 
       // Registration: own document only, always as a normal user. Deleted users stay locked out.
-      allow create: if signedIn()
+      allow create: if registrationOpen()
+        && signedIn()
         && userId == request.auth.uid
         && !exists(/databases/$(database)/documents/blocked/$(userId))
         && request.resource.data.keys().hasOnly(

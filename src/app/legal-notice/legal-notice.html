@@ -4,18 +4,24 @@
     <mat-card-content>
       <b>{{ t('legal.providedBy') }} <span>ng-flower-shop</span> {{ t('legal.providedBy2') }}</b><br>
       <br>
-      <b>{{ t('legal.postalAddress') }}</b><br><br>
-      Marius Gerhard <br>
-      Griffith College <br>
-      TLt11188 <br>
-      Cork <br>
-      Ireland <br>
+      @if (operator.street) {
+        <b>{{ t('legal.postalAddress') }}</b><br><br>
+      }
+      {{ operator.name }}<br>
+      @if (operator.street) { {{ operator.street }}<br> }
+      @if (operator.city) { {{ operator.city }}<br> }
+      @if (operator.country) { {{ operator.country }}<br> }
       <br>
-      <b>{{ t('legal.phone') }}</b> <br>01601111111 <br><br>
-      <b>{{ t('legal.fax') }}</b><br> 01602222222 <br><br>
-      <b>{{ t('legal.email') }}</b> <br>dummy&#64;gmx.com <br><br>
+      @if (operator.email) {
+        <b>{{ t('legal.email') }}</b><br>
+        <a [href]="'mailto:' + operator.email">{{ operator.email }}</a><br><br>
+      }
+      @if (isIncomplete) {
+        <p class="incomplete">{{ t('legal.incomplete') }}</p>
+      }
       <b>{{ t('legal.lookInto') }}</b> <br>
-      <a routerLink="/terms"><b>{{ t('legal.terms') }}</b></a>
+      <a routerLink="/terms"><b>{{ t('legal.terms') }}</b></a><br>
+      <a routerLink="/privacy"><b>{{ t('titles.privacy') }}</b></a>
     </mat-card-content>
   </mat-card>
 </section>

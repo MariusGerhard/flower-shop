@@ -33,6 +33,11 @@ firebase deploy --only hosting            # website: dist/flower-shop/browser
 firebase deploy --only firestore,storage  # security rules: firestore.rules, storage.rules
 ```
 
+## Registration
+
+New accounts are switched off, existing users can still log in. `src/app/shared/registration.ts` explains how to open
+registration again.
+
 ## Access rights
 
 The rules in `firestore.rules` and `storage.rules` protect the data; the `adminGuard` only decides what the app shows.
@@ -57,6 +62,12 @@ browser language is used. Texts live in `src/app/i18n/translations/en.ts` and `d
 - wrong keys are compile errors (`TranslationKey` type), a test checks both languages for missing or empty texts
 - dates, prices and numbers use the locale of the current language (`i18n.locale()`)
 - the terms and conditions text itself is only available in English
+
+## Legal texts
+
+The shop is a demo: `DemoNotice` says so on the home page, at registration and when ordering, and search engines are
+kept out (`index.html`, `firebase.json`). The contact details for the legal notice and the privacy policy are in `src/app/shared/operator.ts`. Update
+`src/app/privacy/privacy.html` (both languages) whenever the shop stores new data or uses another service.
 
 ## Structure
 

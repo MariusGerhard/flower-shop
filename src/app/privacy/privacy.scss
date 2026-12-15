@@ -1,0 +1,34 @@
+section {
+  margin-bottom: 1%;
+}
+
+.text-card {
+  width: 90%;
+  max-width: 760px;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+h1 {
+  padding: 0 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin: 24px 0 8px;
+  font-size: 18px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+.incomplete {
+  color: var(--mat-sys-error);
+  font-weight: 500;
+}

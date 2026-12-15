@@ -7,6 +7,7 @@
     @if (isLoading()) {
       <mat-progress-bar mode="indeterminate" />
     }
+    <app-demo-notice />
     <mat-card class="content-card">
       <mat-card-content class="col-center gap-sm">
         <mat-radio-group [attr.aria-label]="t('register.gender')" ngModel name="gender" required #gender="ngModel">
@@ -64,6 +65,7 @@
         <mat-checkbox ngModel name="conditions" color="warn" required>
           {{ t('register.agree') }} <a routerLink="/terms">{{ t('register.terms') }}</a>.
         </mat-checkbox>
+        <p>{{ t('register.privacyHint') }} <a routerLink="/privacy">{{ t('register.privacyLink') }}</a>.</p>
 
         <button matButton="filled" type="submit" color="accent" [disabled]="isLoading() || f.invalid">{{ t('common.submit') }}</button>
       </mat-card-content>

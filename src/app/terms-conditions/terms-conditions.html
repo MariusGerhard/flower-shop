@@ -7,7 +7,7 @@
   <h4 class="college">
     THIS IS ONLY A TEST-PAGE FOR A COLLEGE PROJECT!
   </h4>
-  @if (!isAuth()) {
+  @if (isRegistrationOpen && !isAuth()) {
     <div class="row-center">
       <button matButton="filled" color="accent" routerLink="/register">{{ t('terms.backToRegister') }}</button>
     </div>
@@ -648,7 +648,7 @@
     the proper functioning of the Site.
   </p>
   <h4>PRIVACY POLICY</h4>
-  <p>We care about data privacy and security. Please review our Privacy Policy posted on the Site. By using the Site,
+  <p>We care about data privacy and security. Please review our <a routerLink="/privacy">Privacy Policy</a> posted on the Site. By using the Site,
     you agree to be bound by our Privacy Policy, which is incorporated into these Terms of Use. Please be advised the
     Site is hosted in the Eu.
   </p>
@@ -875,7 +875,7 @@
   </p>
   <div class="row-center gap-sm bottom-button">
     <button matButton="filled" color="warn" routerLink="/notice">{{ t('terms.legalNotice') }}</button>
-    @if (!isAuth()) {
+    @if (isRegistrationOpen && !isAuth()) {
       <button matButton="filled" color="accent" routerLink="/register">{{ t('terms.backToRegister') }}</button>
     }
   </div>

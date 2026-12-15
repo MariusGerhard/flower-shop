@@ -2,24 +2,25 @@ import { Routes } from '@angular/router';
 
 import { adminGuard, authGuard, profileGuard } from './auth/auth.guard';
 import { Home } from './home/home';
+import { REGISTRATION_OPEN } from './shared/registration';
+
+const register = () => import('./auth/register/register').then((m) => m.Register);
 
 export const routes: Routes = [
   { path: '', component: Home },
-  { path: 'register', loadComponent: () => import('./auth/register/register').then((m) => m.Register) },
+  // Closed: the login page explains that there are no new accounts
+  REGISTRATION_OPEN ? { path: 'register', loadComponent: register } : { path: 'register', redirectTo: 'login' },
   { path: 'login', loadComponent: () => import('./auth/login/login').then((m) => m.Login) },
   { path: 'reset', loadComponent: () => import('./auth/reset/reset').then((m) => m.Reset) },
   { path: 'notice', loadComponent: () => import('./legal-notice/legal-notice').then((m) => m.LegalNotice) },
+  { path: 'privacy', loadComponent: () => import('./privacy/privacy').then((m) => m.Privacy) },
   { path: 'terms', loadComponent: () => import('./terms-conditions/terms-conditions').then((m) => m.TermsConditions) },
   {
     path: '',
     canActivate: [authGuard],
     canActivateChild: [profileGuard],
     children: [
-      {
-        path: 'complete-profile',
-        data: { completing: true },
-        loadComponent: () => import('./auth/register/register').then((m) => m.Register),
-      },
+      ...(REGISTRATION_OPEN ? [{ path: 'complete-profile', data: { completing: true }, loadComponent: register }] : []),
       { path: 'shop', loadComponent: () => import('./shop/main-menu/main-menu').then((m) => m.MainMenu) },
       { path: 'flowers', loadComponent: () => import('./shop/flowers/flowers').then((m) => m.Flowers) },
       { path: 'bouquets', loadComponent: () => import('./shop/bouquets/bouquets').then((m) => m.Bouquets) },

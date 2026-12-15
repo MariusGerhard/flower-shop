@@ -30,7 +30,9 @@
         <li><a href="" (click)="$event.preventDefault(); onLogout()">{{ t('nav.logout') }}</a></li>
       } @else {
         <li><a routerLink="/login" routerLinkActive="highlight">{{ t('nav.login') }}</a></li>
-        <li><a routerLink="/register" routerLinkActive="highlight">{{ t('nav.register') }}</a></li>
+        @if (isRegistrationOpen) {
+          <li><a routerLink="/register" routerLinkActive="highlight">{{ t('nav.register') }}</a></li>
+        }
       }
     </ul>
   </nav>
