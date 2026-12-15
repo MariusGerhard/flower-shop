@@ -1,9 +1,9 @@
 <section class="fade-in">
   <div class="col-center gap-sm">
     <h1>{{ t('profile.title') }}</h1>
-    <button type="button" class="edit-button" matButton="filled" color="warn" routerLink="/shop">{{ t('profile.backToShop') }}</button>
+    <button type="button" class="edit-button" matButton="filled" color="warn" routerLink="/shop"><mat-icon>arrow_back</mat-icon>{{ t('profile.backToShop') }}</button>
     <button type="button" class="edit-button" matButton="filled" color="primary" (click)="toggleEdit()">
-      {{ isEdit() ? t('profile.stopEdit') : t('profile.edit') }}
+      <mat-icon>{{ isEdit() ? 'close' : 'edit' }}</mat-icon>{{ isEdit() ? t('profile.stopEdit') : t('profile.edit') }}
     </button>
   </div>
 
@@ -23,13 +23,13 @@
           }
 
           <mat-form-field>
-            <mat-label>{{ t('profile.firstName') }}</mat-label>
+            <mat-label>{{ t('profile.firstName') }}</mat-label><mat-icon matIconPrefix>person</mat-icon>
             <input type="text" matInput name="firstName" required maxlength="100" [ngModel]="user.firstName" [disabled]="!isEdit()">
             <mat-error>{{ t('common.fieldRequired') }}</mat-error>
           </mat-form-field>
 
           <mat-form-field>
-            <mat-label>{{ t('profile.lastName') }}</mat-label>
+            <mat-label>{{ t('profile.lastName') }}</mat-label><mat-icon matIconPrefix>person</mat-icon>
             <input type="text" matInput name="lastName" required maxlength="100" [ngModel]="user.lastName" [disabled]="!isEdit()">
             <mat-error>{{ t('common.fieldRequired') }}</mat-error>
           </mat-form-field>
@@ -37,7 +37,7 @@
           <p>{{ t('profile.currentBirthday') }} {{ birthday() | date: 'mediumDate' : undefined : i18n.locale() }}</p>
 
           <mat-form-field>
-            <mat-label>{{ t('profile.newBirthdate') }}</mat-label>
+            <mat-label>{{ t('profile.newBirthdate') }}</mat-label><mat-icon matIconPrefix>cake</mat-icon>
             <input matInput [matDatepicker]="picker" [min]="range.min" [max]="range.max" [ngModel]="birthday()" name="birth" required [disabled]="!isEdit()">
             <mat-hint>{{ t('register.ageHint') }}</mat-hint>
             <mat-error>{{ t('common.fieldRequired') }}</mat-error>
@@ -47,7 +47,7 @@
 
           <p>{{ t('profile.orders') }} {{ user.countOrders ?? 0 }}</p>
 
-          <button matButton="filled" color="accent" type="submit" [disabled]="isSaving() || f.invalid || f.pristine">{{ t('profile.save') }}</button>
+          <button matButton="filled" color="accent" type="submit" [disabled]="isSaving() || f.invalid || f.pristine"><mat-icon>save</mat-icon>{{ t('profile.save') }}</button>
         </mat-card-content>
       </mat-card>
     </form>

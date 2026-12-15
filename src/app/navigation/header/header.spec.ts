@@ -11,7 +11,7 @@ describe('Header', () => {
   let firebase: FirebaseMock;
 
   const linkTexts = (el: HTMLElement) =>
-    Array.from(el.querySelectorAll('.navigation-bar a')).map((a) => a.textContent?.trim());
+    Array.from(el.querySelectorAll('.navigation-bar a span')).map((a) => a.textContent?.trim());
 
   beforeEach(() => {
     firebase = createFirebaseMock();
@@ -70,7 +70,7 @@ describe('Header', () => {
     await fixture.whenStable();
 
     const logout = Array.from<HTMLAnchorElement>(fixture.nativeElement.querySelectorAll('a')).find(
-      (a) => a.textContent?.trim() === 'Logout',
+      (a) => a.querySelector('span')?.textContent === 'Logout',
     );
     logout!.click();
 

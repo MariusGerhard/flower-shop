@@ -23,6 +23,7 @@ export class App {
     inject(FirebaseService);
 
     const iconRegistry = inject(MatIconRegistry);
+    iconRegistry.setDefaultFontSetClass('material-symbols-rounded', 'mat-ligature-font');
     const sanitizer = inject(DomSanitizer);
     iconRegistry.addSvgIcon('flower', sanitizer.bypassSecurityTrustResourceUrl('assets/icons/flower.svg'));
     iconRegistry.addSvgIcon('bouquet', sanitizer.bypassSecurityTrustResourceUrl('assets/icons/bouquet.svg'));

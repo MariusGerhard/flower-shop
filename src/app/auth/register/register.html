@@ -19,20 +19,20 @@
         }
 
         <mat-form-field>
-          <mat-label>{{ t('register.firstName') }}</mat-label>
+          <mat-label>{{ t('register.firstName') }}</mat-label><mat-icon matIconPrefix>person</mat-icon>
           <input type="text" matInput [ngModel]="suggestedFirstName" name="firstName" required maxlength="100" autocomplete="given-name">
           <mat-error>{{ t('common.fieldRequired') }}</mat-error>
         </mat-form-field>
 
         <mat-form-field>
-          <mat-label>{{ t('register.lastName') }}</mat-label>
+          <mat-label>{{ t('register.lastName') }}</mat-label><mat-icon matIconPrefix>person</mat-icon>
           <input type="text" matInput [ngModel]="suggestedLastName" name="lastName" required maxlength="100" autocomplete="family-name">
           <mat-error>{{ t('common.fieldRequired') }}</mat-error>
         </mat-form-field>
 
         @if (!isCompleting) {
           <mat-form-field>
-            <mat-label>{{ t('register.email') }}</mat-label>
+            <mat-label>{{ t('register.email') }}</mat-label><mat-icon matIconPrefix>mail</mat-icon>
             <input type="email" matInput ngModel name="email" email required #email="ngModel" autocomplete="email">
             @if (email.hasError('required')) {
               <mat-error>{{ t('common.fieldRequired') }}</mat-error>
@@ -42,7 +42,7 @@
           </mat-form-field>
 
           <mat-form-field>
-            <mat-label>{{ t('register.password') }}</mat-label>
+            <mat-label>{{ t('register.password') }}</mat-label><mat-icon matIconPrefix>lock</mat-icon>
             <input type="password" matInput ngModel name="password" required minlength="8" #pw="ngModel" autocomplete="new-password">
             @if ((pw.value?.length ?? 0) < 8) {
               <mat-hint align="start">{{ t('register.passwordMin') }}</mat-hint>
@@ -54,7 +54,7 @@
         }
 
         <mat-form-field>
-          <mat-label>{{ t('register.birthdate') }}</mat-label>
+          <mat-label>{{ t('register.birthdate') }}</mat-label><mat-icon matIconPrefix>cake</mat-icon>
           <input matInput [matDatepicker]="picker" [min]="range.min" [max]="range.max" ngModel name="birthdate" required>
           <mat-hint>{{ t('register.ageHint') }}</mat-hint>
           <mat-error>{{ t('common.fieldRequired') }}</mat-error>
@@ -67,7 +67,7 @@
         </mat-checkbox>
         <p>{{ t('register.privacyHint') }} <a routerLink="/privacy">{{ t('register.privacyLink') }}</a>.</p>
 
-        <button matButton="filled" type="submit" color="accent" [disabled]="isLoading() || f.invalid">{{ t('common.submit') }}</button>
+        <button matButton="filled" type="submit" color="accent" [disabled]="isLoading() || f.invalid"><mat-icon>person_add</mat-icon>{{ t('common.submit') }}</button>
       </mat-card-content>
     </mat-card>
   </form>

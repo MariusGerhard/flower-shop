@@ -14,24 +14,24 @@
   <nav class="row end hide-lt-md">
     <ul class="navigation-bar">
       @if (isAuth()) {
-        <li><a routerLink="/flowers" routerLinkActive="highlight">{{ t('nav.custom') }}</a></li>
-        <li><a routerLink="/bouquets" routerLinkActive="highlight">{{ t('nav.bouquets') }}</a></li>
+        <li><a routerLink="/flowers" routerLinkActive="highlight"><mat-icon svgIcon="flower" /><span>{{ t('nav.custom') }}</span></a></li>
+        <li><a routerLink="/bouquets" routerLinkActive="highlight"><mat-icon svgIcon="bouquet" /><span>{{ t('nav.bouquets') }}</span></a></li>
         @if (isAdmin()) {
-          <li><a routerLink="/control" routerLinkActive="highlight">{{ t('nav.control') }}</a></li>
+          <li><a routerLink="/control" routerLinkActive="highlight"><mat-icon>settings</mat-icon><span>{{ t('nav.control') }}</span></a></li>
         }
-        <li><a routerLink="/profile" routerLinkActive="highlight">{{ t('nav.profile') }}</a></li>
-        <li><a routerLink="/orders" routerLinkActive="highlight">{{ t('nav.myOrders') }}</a></li>
-        <li><a routerLink="/shop" routerLinkActive="highlight">{{ t('nav.shop') }}</a></li>
+        <li><a routerLink="/profile" routerLinkActive="highlight"><mat-icon>account_circle</mat-icon><span>{{ t('nav.profile') }}</span></a></li>
+        <li><a routerLink="/orders" routerLinkActive="highlight"><mat-icon>receipt_long</mat-icon><span>{{ t('nav.myOrders') }}</span></a></li>
+        <li><a routerLink="/shop" routerLinkActive="highlight"><mat-icon>storefront</mat-icon><span>{{ t('nav.shop') }}</span></a></li>
       }
       <li>
-        <a routerLink="/" routerLinkActive="highlight" [routerLinkActiveOptions]="{ exact: true }">{{ t('nav.home') }}</a>
+        <a routerLink="/" routerLinkActive="highlight" [routerLinkActiveOptions]="{ exact: true }"><mat-icon>home</mat-icon><span>{{ t('nav.home') }}</span></a>
       </li>
       @if (isAuth()) {
-        <li><a href="" (click)="$event.preventDefault(); onLogout()">{{ t('nav.logout') }}</a></li>
+        <li><a href="" (click)="$event.preventDefault(); onLogout()"><mat-icon>logout</mat-icon><span>{{ t('nav.logout') }}</span></a></li>
       } @else {
-        <li><a routerLink="/login" routerLinkActive="highlight">{{ t('nav.login') }}</a></li>
+        <li><a routerLink="/login" routerLinkActive="highlight"><mat-icon>login</mat-icon><span>{{ t('nav.login') }}</span></a></li>
         @if (isRegistrationOpen) {
-          <li><a routerLink="/register" routerLinkActive="highlight">{{ t('nav.register') }}</a></li>
+          <li><a routerLink="/register" routerLinkActive="highlight"><mat-icon>person_add</mat-icon><span>{{ t('nav.register') }}</span></a></li>
         }
       }
     </ul>

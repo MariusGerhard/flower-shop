@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
 
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
@@ -9,7 +10,7 @@ import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
   selector: 'app-main-menu',
-  imports: [RouterLink, MatCardModule, MatButtonModule],
+  imports: [MatIconModule, RouterLink, MatCardModule, MatButtonModule],
   templateUrl: './main-menu.html',
   styleUrl: './main-menu.scss',
 })

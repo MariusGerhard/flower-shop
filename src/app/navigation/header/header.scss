@@ -26,8 +26,19 @@ a:hover {
   opacity: 0.65;
 }
 
+.navigation-bar mat-icon {
+  width: 48px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+// Current page: pill behind the icon (black text would be too hard to read at this size)
 .highlight {
-  color: black;
+  font-weight: 700;
+
+  mat-icon {
+    background: rgb(255 255 255 / 25%);
+  }
 }
 
 .navigation-bar {
@@ -36,6 +47,17 @@ a:hover {
   list-style: none;
   padding: 0;
   margin: 0;
+
+  // Icon above a small label, like the tab bar of an app
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: normal;
+  }
 }
 
 .nav-item {
@@ -73,4 +95,11 @@ a:hover {
   flex: 0 0 131px;
   height: 50px;
   background: url('/assets/logos/logo_small.png') no-repeat;
+}
+
+// Narrow desktop: the menu needs the space
+@media (min-width: 960px) and (max-width: 1099.98px) {
+  .logo {
+    display: none;
+  }
 }
