@@ -24,6 +24,7 @@ export const en = {
     home: 'Home',
     login: 'Login',
     register: 'Register',
+    completeProfile: 'Complete profile',
     reset: 'Reset',
     profile: 'Profile',
     shop: 'Shop',
@@ -61,6 +62,8 @@ export const en = {
     logoutSuccessful: 'Logout successful',
     pleaseLogin: 'Please login first',
     adminOnly: 'This area is only for admins',
+    completeProfile: 'Please complete your profile first',
+    profileCompleted: 'Your profile is complete. Enjoy browsing!',
   },
   home: {
     card1Before: 'The ',
@@ -95,6 +98,8 @@ export const en = {
   },
   register: {
     title: 'Register to Flower Shop',
+    completeTitle: 'Almost done!',
+    completeText: 'We only need a few more details for your profile.',
     gender: 'Your gender',
     male: 'Male',
     female: 'Female',

@@ -23,6 +23,7 @@ export const de: Translations = {
     home: 'Start',
     login: 'Anmelden',
     register: 'Registrieren',
+    completeProfile: 'Profil ergänzen',
     reset: 'Passwort',
     profile: 'Profil',
     shop: 'Shop',
@@ -60,6 +61,8 @@ export const de: Translations = {
     logoutSuccessful: 'Du bist abgemeldet',
     pleaseLogin: 'Bitte melde dich zuerst an',
     adminOnly: 'Dieser Bereich ist nur für Admins',
+    completeProfile: 'Bitte ergänze zuerst dein Profil',
+    profileCompleted: 'Dein Profil ist vollständig. Viel Spaß beim Stöbern!',
   },
   home: {
     card1Before: 'Das ',
@@ -94,6 +97,8 @@ export const de: Translations = {
   },
   register: {
     title: 'Beim Flower Shop registrieren',
+    completeTitle: 'Fast geschafft!',
+    completeText: 'Uns fehlen nur noch ein paar Angaben für dein Profil.',
     gender: 'Anrede',
     male: 'Herr',
     female: 'Frau',

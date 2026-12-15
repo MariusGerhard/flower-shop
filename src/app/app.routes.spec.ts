@@ -7,7 +7,7 @@ describe('routes', () => {
 
   it('protects all shop, profile and admin pages with the auth guard', () => {
     const paths = protectedGroup?.children?.map((r) => r.path);
-    expect(paths).toEqual(['shop', 'flowers', 'bouquets', 'orders', 'profile', 'control']);
+    expect(paths).toEqual(['complete-profile', 'shop', 'flowers', 'bouquets', 'orders', 'profile', 'control']);
   });
 
   it('lets only admins open the control page', () => {
@@ -25,7 +25,7 @@ describe('routes', () => {
 
   it('lazy loads every page except home', async () => {
     const lazy = [...routes, ...(protectedGroup?.children ?? [])].filter((r) => r.loadComponent);
-    expect(lazy).toHaveLength(11);
+    expect(lazy).toHaveLength(12);
 
     const components = await Promise.all(lazy.map((r) => r.loadComponent!()));
     components.forEach((c) => expect(c).toBeTypeOf('function'));

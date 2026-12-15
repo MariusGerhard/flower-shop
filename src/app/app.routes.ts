@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { adminGuard, authGuard } from './auth/auth.guard';
+import { adminGuard, authGuard, profileGuard } from './auth/auth.guard';
 import { Home } from './home/home';
 
 export const routes: Routes = [
@@ -13,7 +13,13 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
+    canActivateChild: [profileGuard],
     children: [
+      {
+        path: 'complete-profile',
+        data: { completing: true },
+        loadComponent: () => import('./auth/register/register').then((m) => m.Register),
+      },
       { path: 'shop', loadComponent: () => import('./shop/main-menu/main-menu').then((m) => m.MainMenu) },
       { path: 'flowers', loadComponent: () => import('./shop/flowers/flowers').then((m) => m.Flowers) },
       { path: 'bouquets', loadComponent: () => import('./shop/bouquets/bouquets').then((m) => m.Bouquets) },

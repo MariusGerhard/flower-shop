@@ -22,6 +22,9 @@ Firebase is never called in tests: `src/testing/firebase-mock.ts` provides a tes
 `FirebaseService` (same signals, all methods are `vi.fn()`). Tests still need `src/environments/environment.ts`
 to exist (copy the example file).
 
+`pnpm test:rules` checks `firestore.rules` and `storage.rules` in the Firebase emulators with the queries of the app.
+It needs Java 21 or newer; the CI runs it for every pull request.
+
 ## Build & deploy
 
 ```bash
@@ -40,6 +43,7 @@ The rules in `firestore.rules` and `storage.rules` protect the data; the `adminG
 - Admins cannot change their own role or delete themselves.
 - Deleting a user in the app removes the profile and creates `blocked/{uid}`, so the account cannot order again.
   The login itself can only be deleted in the Firebase console.
+- After the first login with Google or Facebook, users complete their profile at `/complete-profile`.
 - The price of an order must match the bouquet plus extras. Change the prices in `bouquets.ts` and `firestore.rules` together.
 - `employee` currently has the same rights as a normal customer.
 

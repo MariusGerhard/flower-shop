@@ -42,7 +42,7 @@ service cloud.firestore {
              ['id', 'authId', 'gender', 'firstName', 'lastName', 'email', 'birth', 'role', 'countOrders'])
         && request.resource.data.id == request.auth.uid
         && request.resource.data.authId == request.auth.uid
-        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && request.resource.data.email.lower() == request.auth.token.get('email', '').lower() // Facebook may have none
         && request.resource.data.role == 'user'
         && request.resource.data.countOrders == 0
         && validName(request.resource.data);
@@ -64,6 +64,7 @@ service cloud.firestore {
 
     // Markers for deleted users. Removing one in the Firebase console lets the user register a profile again.
     match /blocked/{userId} {
+      allow get: if signedIn() && userId == request.auth.uid;
       allow read, write: if isAdmin() && userId != request.auth.uid;
     }
 

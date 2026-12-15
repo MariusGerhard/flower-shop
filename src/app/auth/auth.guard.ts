@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateChildFn, CanActivateFn, Router } from '@angular/router';
 
 import { FirebaseService } from '../shared/services/firebase.service';
 import { UiService } from '../shared/services/ui.service';
@@ -16,6 +16,21 @@ export const authGuard: CanActivateFn = async () => {
   }
   ui.notify('auth.pleaseLogin');
   return router.createUrlTree(['/login']);
+};
+
+/** Sends users without a profile (first login with Google or Facebook) to the form that completes it. */
+export const profileGuard: CanActivateChildFn = async (_route, state) => {
+  const firebase = inject(FirebaseService);
+  const router = inject(Router);
+  const ui = inject(UiService);
+
+  await firebase.authReady;
+  await firebase.profileReady;
+  if (!firebase.profileMissing() || state.url.startsWith('/complete-profile')) {
+    return true;
+  }
+  ui.notify('auth.completeProfile');
+  return router.createUrlTree(['/complete-profile']);
 };
 
 /** Only lets admins through (use after authGuard); others are sent to the shop. */
