@@ -1,5 +1,6 @@
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, Injector, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -14,6 +15,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { catchError, of } from 'rxjs';
 
 import { DemoNotice } from '../../shared/demo-notice/demo-notice';
+import { bouquetPicture } from '../../shared/bouquet-picture';
 import { AutofocusDirective } from '../../shared/directives/autofocus.directive';
 import { Bouquet } from '../../shared/models/bouquet.model';
 import { ORDER_EVENTS } from '../../shared/models/order.model';
@@ -58,7 +60,12 @@ export class Bouquets {
   private readonly router = inject(Router);
 
   protected readonly events = ORDER_EVENTS;
+  protected readonly picture = bouquetPicture;
   protected readonly mode = signal<Mode>('list');
+
+  /** The scrolling part of the page (content of the side menu) */
+  private readonly page = inject(CdkScrollable, { optional: true });
+  private listPosition = 0;
 
   // ----- list -----
   /** undefined while loading */
@@ -96,6 +103,13 @@ export class Bouquets {
 
   constructor() {
     inject(HeaderTitleService).setTitle('titles.bouquets');
+
+    // Every step starts at the top, and the list where it was left
+    const injector = inject(Injector);
+    effect(() => {
+      const top = this.mode() === 'list' ? this.listPosition : 0;
+      afterNextRender(() => this.page?.scrollTo({ top }), { injector });
+    });
   }
 
   /** "Available from February to December", in the selected language */
@@ -109,6 +123,7 @@ export class Bouquets {
   }
 
   protected onDetails(bouquet: Bouquet): void {
+    this.listPosition = this.page?.measureScrollOffset('top') ?? 0;
     this.selected.set(bouquet);
     this.event.set('');
     this.message.set('');

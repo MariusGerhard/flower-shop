@@ -54,6 +54,14 @@ describe('Bouquets', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent).toBe('All Bouquets');
   });
 
+  it('shows a picture that matches the flower', async () => {
+    await fixture.whenStable();
+
+    const pictures = Array.from<HTMLImageElement>(fixture.nativeElement.querySelectorAll('img.thumb'));
+    expect(pictures[0].getAttribute('src')).toContain('/assets/bouquets/rose-');
+    expect(pictures[1].getAttribute('src')).toContain('/assets/bouquets/tulip-');
+  });
+
   it('shows the season with month names', () => {
     expect(component['season'](rose)).toBe('Available all year');
     expect(component['season']({ ...rose, seasonStart: 2, seasonEnd: 10 })).toBe('Available from February to October');
