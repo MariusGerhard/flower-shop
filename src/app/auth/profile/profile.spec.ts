@@ -55,6 +55,17 @@ describe('Profile', () => {
     expect(editButton.textContent).toContain('Stop Edit');
   });
 
+  it('asks old profiles without a gender to choose one before saving', async () => {
+    firebase.profile.set(testUser({ gender: undefined }));
+    const fixture = TestBed.createComponent(Profile);
+    fixture.componentInstance['isEdit'].set(true);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(el.querySelector('mat-error')?.textContent).toContain('Please select your gender');
+    expect(el.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled).toBe(true);
+  });
+
   it('saves the changes on the user document and goes back to the shop', async () => {
     firebase.profile.set(testUser());
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);

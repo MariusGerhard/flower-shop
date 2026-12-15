@@ -8,6 +8,7 @@ import {
   GoogleAuthProvider,
   User,
   createUserWithEmailAndPassword,
+  deleteUser,
   getAuth,
   onAuthStateChanged,
   sendPasswordResetEmail,
@@ -23,6 +24,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   getFirestore,
   increment,
@@ -48,12 +50,14 @@ export interface LoginData {
   password: string;
 }
 
-export interface RegisterData extends LoginData {
+export interface ProfileData {
   gender: string;
   firstName: string;
   lastName: string;
   birth: Date;
 }
+
+export interface RegisterData extends LoginData, ProfileData {}
 
 const USERS = 'user';
 const BOUQUETS = 'bouquets';
@@ -87,6 +91,7 @@ export class FirebaseService {
 
   private readonly _authUser = signal<User | null>(null);
   private readonly _profile = signal<UserModel | null>(null);
+  private readonly _profileMissing = signal(false);
   private profileUnsubscribe: Unsubscribe | null = null;
   private resolveAuthReady!: () => void;
   private _profileReady = Promise.resolve();
@@ -96,6 +101,8 @@ export class FirebaseService {
   readonly authUser = this._authUser.asReadonly();
   /** User document from the `user` collection for the logged-in user. */
   readonly profile = this._profile.asReadonly();
+  /** Logged in, but the server has no profile yet (first login with Google or Facebook). */
+  readonly profileMissing = this._profileMissing.asReadonly();
   readonly isAuth = computed(() => this._authUser() !== null);
   readonly userRole = computed(() => this._profile()?.role ?? null);
   /** Only decides what the app shows. The data itself is protected by firestore.rules and storage.rules. */
@@ -121,20 +128,31 @@ export class FirebaseService {
   async registerUser(data: RegisterData): Promise<void> {
     try {
       const { user } = await createUserWithEmailAndPassword(this.auth, data.email, data.password);
-      const newUser: UserModel = {
-        id: user.uid,
-        authId: user.uid,
-        gender: data.gender,
-        firstName: data.firstName,
-        lastName: data.lastName,
-        email: data.email,
-        birth: data.birth,
-        role: 'user',
-        countOrders: 0,
-      };
-      // The document id is the auth uid, so `id` and `authId` are identical for new users.
-      await setDoc(doc(this.db, USERS, user.uid), newUser);
+      try {
+        await this.createProfile(user, data);
+      } catch (err) {
+        // Without a profile the account would be unusable and its email address taken.
+        await deleteUser(user).catch((deleteErr) => console.error(deleteErr));
+        throw err;
+      }
       this.ui.notify('auth.accountCreated');
+      await this.router.navigate(['/shop']);
+    } catch (err) {
+      this.handleError(err);
+      throw err;
+    }
+  }
+
+  /** Creates the missing profile after the first login with Google or Facebook. */
+  async completeProfile(data: ProfileData): Promise<void> {
+    const user = this._authUser();
+    if (!user) {
+      await this.router.navigate(['/login']);
+      return;
+    }
+    try {
+      await this.createProfile(user, data);
+      this.ui.notify('auth.profileCompleted');
       await this.router.navigate(['/shop']);
     } catch (err) {
       this.handleError(err);
@@ -145,8 +163,7 @@ export class FirebaseService {
   async loginUser(data: LoginData): Promise<void> {
     try {
       const { user } = await signInWithEmailAndPassword(this.auth, data.email, data.password);
-      const snapshot = await getDocs(query(collection(this.db, USERS), where('authId', '==', user.uid)));
-      if (snapshot.empty) {
+      if (!(await this.hasProfile(user.uid))) {
         await signOut(this.auth);
         this.ui.notify('auth.loginDisabled');
         return;
@@ -273,7 +290,16 @@ export class FirebaseService {
 
   private async loginWithPopup(provider: GoogleAuthProvider | FacebookAuthProvider): Promise<void> {
     try {
-      await signInWithPopup(this.auth, provider);
+      const { user } = await signInWithPopup(this.auth, provider);
+      if (!(await this.hasProfile(user.uid))) {
+        if ((await getDoc(doc(this.db, BLOCKED, user.uid))).exists()) {
+          await signOut(this.auth);
+          this.ui.notify('auth.loginDisabled');
+          return;
+        }
+        await this.router.navigate(['/complete-profile']);
+        return;
+      }
       this.ui.notify('auth.loginSuccessful');
       await this.router.navigate(['/shop']);
     } catch (err) {
@@ -282,10 +308,32 @@ export class FirebaseService {
     }
   }
 
+  private async hasProfile(uid: string): Promise<boolean> {
+    const snapshot = await getDocs(query(collection(this.db, USERS), where('authId', '==', uid)));
+    return !snapshot.empty;
+  }
+
+  /** The document id is the auth uid, so `id` and `authId` are identical for new users. */
+  private createProfile(user: User, data: ProfileData): Promise<void> {
+    const profile: UserModel = {
+      id: user.uid,
+      authId: user.uid,
+      gender: data.gender,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      email: user.email ?? '',
+      birth: data.birth,
+      role: 'user',
+      countOrders: 0,
+    };
+    return setDoc(doc(this.db, USERS, user.uid), profile);
+  }
+
   private watchProfile(user: User | null): void {
     this.profileUnsubscribe?.();
     this.profileUnsubscribe = null;
     this._profile.set(null);
+    this._profileMissing.set(false);
     this.resolveProfileReady();
     if (!user) {
       this._profileReady = Promise.resolve();
@@ -296,9 +344,12 @@ export class FirebaseService {
     this.resolveProfileReady = resolveReady;
     this.profileUnsubscribe = onSnapshot(
       query(collection(this.db, USERS), where('authId', '==', user.uid)),
+      // Needed to notice when an empty offline result is confirmed by the server
+      { includeMetadataChanges: true },
       (snapshot) => {
         const d = snapshot.docs[0];
         this._profile.set(d ? ({ ...d.data(), id: d.id } as UserModel) : null);
+        this._profileMissing.set(!d && !snapshot.metadata.fromCache);
         resolveReady();
       },
       (error) => {

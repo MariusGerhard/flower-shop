@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -40,25 +40,39 @@ export class Register {
 
   private readonly firebase = inject(FirebaseService);
 
+  /** true after the first login with Google or Facebook: account exists, only the profile is missing */
+  protected readonly isCompleting = inject(ActivatedRoute).snapshot.data['completing'] === true;
+  /** Suggestion from the Google or Facebook account, e.g. "Anna Maria Blume" */
+  private readonly nameParts = (this.isCompleting ? (this.firebase.authUser()?.displayName ?? '') : '')
+    .trim()
+    .split(/\s+/);
+  protected readonly suggestedLastName = this.nameParts.length > 1 ? this.nameParts[this.nameParts.length - 1] : '';
+  protected readonly suggestedFirstName = (
+    this.nameParts.length > 1 ? this.nameParts.slice(0, -1) : this.nameParts
+  ).join(' ');
+
   protected readonly isLoading = signal(false);
   protected readonly range = birthdateRange();
 
   constructor() {
-    inject(HeaderTitleService).setTitle('titles.register');
+    inject(HeaderTitleService).setTitle(this.isCompleting ? 'titles.completeProfile' : 'titles.register');
   }
 
   protected async onSubmit(form: NgForm): Promise<void> {
     const value = form.value;
     this.isLoading.set(true);
     try {
-      await this.firebase.registerUser({
-        email: value.email,
-        password: value.password,
+      const profile = {
         gender: value.gender,
         firstName: value.firstName,
         lastName: value.lastName,
         birth: value.birthdate,
-      });
+      };
+      if (this.isCompleting) {
+        await this.firebase.completeProfile(profile);
+      } else {
+        await this.firebase.registerUser({ ...profile, email: value.email, password: value.password });
+      }
     } catch {
       // Error is already shown by FirebaseService
     } finally {

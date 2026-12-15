@@ -10,11 +10,12 @@ import { UiService } from '../app/shared/services/ui.service';
 
 /** Test double for FirebaseService: same signals, all methods are vi.fn(). */
 export function createFirebaseMock() {
-  const authUser = signal<{ uid: string } | null>(null);
+  const authUser = signal<{ uid: string; displayName?: string } | null>(null);
   const profile = signal<UserModel | null>(null);
   return {
     authUser,
     profile,
+    profileMissing: signal(false),
     isAuth: computed(() => authUser() !== null),
     userRole: computed(() => profile()?.role ?? null),
     isAdmin: computed(() => profile()?.role === 'admin'),
@@ -22,6 +23,7 @@ export function createFirebaseMock() {
     profileReady: Promise.resolve(),
 
     registerUser: vi.fn().mockResolvedValue(undefined),
+    completeProfile: vi.fn().mockResolvedValue(undefined),
     loginUser: vi.fn().mockResolvedValue(undefined),
     loginGoogle: vi.fn().mockResolvedValue(undefined),
     loginFacebook: vi.fn().mockResolvedValue(undefined),

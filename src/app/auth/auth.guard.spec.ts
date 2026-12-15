@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
 
 import { FirebaseMock, UiMock, createFirebaseMock, createUiMock, provideFirebaseMock, testUser } from '../../testing/firebase-mock';
-import { adminGuard, authGuard } from './auth.guard';
+import { adminGuard, authGuard, profileGuard } from './auth.guard';
 
 describe('authGuard', () => {
   let firebase: FirebaseMock;
@@ -85,5 +85,32 @@ describe('adminGuard', () => {
     resolve();
 
     expect(await pending).toBe(true);
+  });
+});
+
+describe('profileGuard', () => {
+  let firebase: FirebaseMock;
+
+  const runGuard = (url: string) =>
+    TestBed.runInInjectionContext(() =>
+      profileGuard({} as ActivatedRouteSnapshot, { url } as RouterStateSnapshot),
+    ) as Promise<boolean | UrlTree>;
+
+  beforeEach(() => {
+    firebase = createFirebaseMock();
+    firebase.authUser.set({ uid: 'auth-1' });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), ...provideFirebaseMock(firebase)] });
+  });
+
+  it('lets users with a profile through', async () => {
+    expect(await runGuard('/shop')).toBe(true);
+  });
+
+  it('sends users without a profile to the form, but not in a loop', async () => {
+    firebase.profileMissing.set(true);
+
+    const result = await runGuard('/orders');
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/complete-profile');
+    expect(await runGuard('/complete-profile')).toBe(true);
   });
 });
