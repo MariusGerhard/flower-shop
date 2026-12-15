@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 
+import { FirebaseService } from '../../shared/services/firebase.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
 import { I18nService } from '../../i18n/i18n.service';
 
@@ -15,6 +16,7 @@ import { I18nService } from '../../i18n/i18n.service';
 export class MainMenu {
   protected readonly i18n = inject(I18nService);
   protected readonly t = this.i18n.t;
+  protected readonly isAdmin = inject(FirebaseService).isAdmin;
 
   constructor() {
     inject(HeaderTitleService).setTitle('titles.shop');

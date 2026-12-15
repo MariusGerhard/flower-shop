@@ -24,10 +24,12 @@
       <mat-icon matListItemIcon>receipt</mat-icon>
       <span matListItemTitle>{{ t('nav.myOrders') }}</span>
     </a>
-    <a mat-list-item routerLink="/control" (click)="closeNav.emit()">
-      <mat-icon matListItemIcon>settings</mat-icon>
-      <span matListItemTitle>{{ t('nav.adminControl') }}</span>
-    </a>
+    @if (isAdmin()) {
+      <a mat-list-item routerLink="/control" (click)="closeNav.emit()">
+        <mat-icon matListItemIcon>settings</mat-icon>
+        <span matListItemTitle>{{ t('nav.adminControl') }}</span>
+      </a>
+    }
     <button mat-list-item type="button" (click)="onLogout()">
       <mat-icon matListItemIcon>logout</mat-icon>
       <span matListItemTitle>{{ t('nav.logout') }}</span>

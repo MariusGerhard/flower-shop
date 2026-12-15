@@ -17,7 +17,9 @@ export function createFirebaseMock() {
     profile,
     isAuth: computed(() => authUser() !== null),
     userRole: computed(() => profile()?.role ?? null),
+    isAdmin: computed(() => profile()?.role === 'admin'),
     authReady: Promise.resolve(),
+    profileReady: Promise.resolve(),
 
     registerUser: vi.fn().mockResolvedValue(undefined),
     loginUser: vi.fn().mockResolvedValue(undefined),

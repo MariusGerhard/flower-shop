@@ -17,3 +17,18 @@ export const authGuard: CanActivateFn = async () => {
   ui.notify('auth.pleaseLogin');
   return router.createUrlTree(['/login']);
 };
+
+/** Only lets admins through (use after authGuard); others are sent to the shop. */
+export const adminGuard: CanActivateFn = async () => {
+  const firebase = inject(FirebaseService);
+  const router = inject(Router);
+  const ui = inject(UiService);
+
+  await firebase.authReady;
+  await firebase.profileReady;
+  if (firebase.isAdmin()) {
+    return true;
+  }
+  ui.notify('auth.adminOnly');
+  return router.createUrlTree(['/shop']);
+};

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuard } from './auth/auth.guard';
+import { adminGuard, authGuard } from './auth/auth.guard';
 import { Home } from './home/home';
 
 export const routes: Routes = [
@@ -19,7 +19,11 @@ export const routes: Routes = [
       { path: 'bouquets', loadComponent: () => import('./shop/bouquets/bouquets').then((m) => m.Bouquets) },
       { path: 'orders', loadComponent: () => import('./shop/my-orders/my-orders').then((m) => m.MyOrders) },
       { path: 'profile', loadComponent: () => import('./auth/profile/profile').then((m) => m.Profile) },
-      { path: 'control', loadComponent: () => import('./admin/control/control').then((m) => m.Control) },
+      {
+        path: 'control',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./admin/control/control').then((m) => m.Control),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

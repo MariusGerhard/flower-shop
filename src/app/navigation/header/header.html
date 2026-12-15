@@ -16,7 +16,9 @@
       @if (isAuth()) {
         <li><a routerLink="/flowers" routerLinkActive="highlight">{{ t('nav.custom') }}</a></li>
         <li><a routerLink="/bouquets" routerLinkActive="highlight">{{ t('nav.bouquets') }}</a></li>
-        <li><a routerLink="/control" routerLinkActive="highlight">{{ t('nav.control') }}</a></li>
+        @if (isAdmin()) {
+          <li><a routerLink="/control" routerLinkActive="highlight">{{ t('nav.control') }}</a></li>
+        }
         <li><a routerLink="/profile" routerLinkActive="highlight">{{ t('nav.profile') }}</a></li>
         <li><a routerLink="/orders" routerLinkActive="highlight">{{ t('nav.myOrders') }}</a></li>
         <li><a routerLink="/shop" routerLinkActive="highlight">{{ t('nav.shop') }}</a></li>

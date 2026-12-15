@@ -21,6 +21,7 @@ export class Sidenav {
   readonly closeNav = output<void>();
 
   protected readonly isAuth = this.firebase.isAuth;
+  protected readonly isAdmin = this.firebase.isAdmin;
 
   protected async onLogout(): Promise<void> {
     await this.firebase.logoutUser();

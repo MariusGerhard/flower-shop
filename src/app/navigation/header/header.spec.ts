@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { FirebaseMock, createFirebaseMock, provideFirebaseMock } from '../../../testing/firebase-mock';
+import { FirebaseMock, createFirebaseMock, provideFirebaseMock, testUser } from '../../../testing/firebase-mock';
 import { I18nService } from '../../i18n/i18n.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
 import { Header } from './header';
@@ -43,13 +43,24 @@ describe('Header', () => {
     expect(linkTexts(fixture.nativeElement)).toEqual([
       'Custom',
       'Bouquets',
-      'Control',
       'Profile',
       'My Orders',
       'Shop',
       'Home',
       'Logout',
     ]);
+  });
+
+  it('shows the Control link only to admins', async () => {
+    firebase.authUser.set({ uid: 'auth-1' });
+    firebase.profile.set(testUser({ role: 'employee' }));
+    const fixture = TestBed.createComponent(Header);
+    await fixture.whenStable();
+    expect(linkTexts(fixture.nativeElement)).not.toContain('Control');
+
+    firebase.profile.set(testUser({ role: 'admin' }));
+    await fixture.whenStable();
+    expect(linkTexts(fixture.nativeElement)).toContain('Control');
   });
 
   it('logs out when Logout is clicked', async () => {
