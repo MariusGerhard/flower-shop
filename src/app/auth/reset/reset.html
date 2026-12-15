@@ -15,7 +15,7 @@
             <mat-error>{{ t('common.emailInvalid') }}</mat-error>
           }
         </mat-form-field>
-        <button matButton="filled" type="submit" color="accent" [disabled]="f.invalid || isLoading()"><mat-icon>send</mat-icon>{{ t('common.submit') }}</button>
+        <button matButton="filled" type="submit" [disabled]="f.invalid || isLoading()"><mat-icon>send</mat-icon>{{ t('common.submit') }}</button>
       </mat-card-content>
     </mat-card>
   </form>

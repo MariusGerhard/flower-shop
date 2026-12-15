@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { FormsModule, NgForm } from '@angular/forms';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -11,11 +11,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
-import { catchError, of, switchMap } from 'rxjs';
+import { catchError, of } from 'rxjs';
 
 import { DemoNotice } from '../../shared/demo-notice/demo-notice';
 import { AutofocusDirective } from '../../shared/directives/autofocus.directive';
-import { Bouquet, BouquetFilter } from '../../shared/models/bouquet.model';
+import { Bouquet } from '../../shared/models/bouquet.model';
 import { ORDER_EVENTS } from '../../shared/models/order.model';
 import { FirebaseService } from '../../shared/services/firebase.service';
 import { HeaderTitleService } from '../../shared/services/header-title.service';
@@ -23,7 +23,7 @@ import { UiService } from '../../shared/services/ui.service';
 import { I18nDatepickerIntl } from '../../i18n/i18n-datepicker-intl';
 import { I18nService } from '../../i18n/i18n.service';
 
-type Mode = 'search' | 'list' | 'detail' | 'order' | 'extras';
+type Mode = 'list' | 'detail' | 'order' | 'extras';
 
 // firestore.rules checks the total with the same values
 const EVENT_PRICE = 2.5;
@@ -58,22 +58,16 @@ export class Bouquets {
   private readonly router = inject(Router);
 
   protected readonly events = ORDER_EVENTS;
-  protected readonly mode = signal<Mode>('search');
+  protected readonly mode = signal<Mode>('list');
 
   // ----- list -----
-  /** null = all bouquets */
-  private readonly filter = signal<BouquetFilter | null>(null);
   /** undefined while loading */
   private readonly bouquets = toSignal(
-    toObservable(this.filter).pipe(
-      switchMap((filter) =>
-        this.firebase.watchBouquets(filter).pipe(
-          catchError((err) => {
-            this.ui.showError(err, 'bouquets.loadFailed');
-            return of([] as Bouquet[]);
-          }),
-        ),
-      ),
+    this.firebase.watchBouquets().pipe(
+      catchError((err) => {
+        this.ui.showError(err, 'bouquets.loadFailed');
+        return of([] as Bouquet[]);
+      }),
     ),
   );
   protected readonly isLoading = computed(() => this.bouquets() === undefined);
@@ -104,15 +98,14 @@ export class Bouquets {
     inject(HeaderTitleService).setTitle('titles.bouquets');
   }
 
-  protected onSearch(form: NgForm): void {
-    const { name, category } = form.value as BouquetFilter;
-    this.filter.set(name ? { name } : category ? { category } : null);
-    this.mode.set('list');
-  }
-
-  protected showAll(): void {
-    this.filter.set(null);
-    this.mode.set('list');
+  /** "Available from February to December", in the selected language */
+  protected season({ seasonStart, seasonEnd }: Bouquet): string {
+    if (Number(seasonStart) === 1 && Number(seasonEnd) === 12) {
+      return this.t('bouquets.allYear');
+    }
+    const month = (value: number) =>
+      new Intl.DateTimeFormat(this.i18n.locale(), { month: 'long' }).format(new Date(2000, Number(value) - 1));
+    return this.t('bouquets.available', { start: month(seasonStart), end: month(seasonEnd) });
   }
 
   protected onDetails(bouquet: Bouquet): void {
@@ -124,7 +117,7 @@ export class Bouquets {
   }
 
   protected back(): void {
-    this.mode.set(this.mode() === 'list' ? 'search' : 'list');
+    this.mode.set(this.mode() === 'detail' ? 'list' : 'detail');
   }
 
   protected async onOrder(): Promise<void> {

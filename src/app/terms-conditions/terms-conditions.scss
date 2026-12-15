@@ -12,11 +12,11 @@ button {
 }
 
 span {
-  color: forestgreen;
+  color: var(--app-leaf-green);
 }
 
 .college {
-  color: red;
+  color: var(--mat-sys-error);
 }
 
 .english-only {

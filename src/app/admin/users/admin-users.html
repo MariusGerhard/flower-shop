@@ -9,9 +9,9 @@
         @case ('search') {
           <form #searchForm="ngForm" (ngSubmit)="onSearch(searchForm)">
             <div class="row actions">
-              <button type="submit" matButton="filled" color="accent" class="search-button" [disabled]="searchForm.invalid">{{ t('common.search') }}</button>
+              <button type="submit" matButton="filled" class="search-button" [disabled]="searchForm.invalid">{{ t('common.search') }}</button>
               <span class="spacer"></span>
-              <button type="button" matIconButton (click)="showAll()" [attr.aria-label]="t('adminUsers.showAll')"><mat-icon color="primary">list</mat-icon></button>
+              <button type="button" matIconButton (click)="showAll()" [attr.aria-label]="t('adminUsers.showAll')"><mat-icon>list</mat-icon></button>
             </div>
             <div class="col-center">
               <mat-form-field>
@@ -41,7 +41,7 @@
         @case ('list') {
           <div class="row actions">
             <span class="spacer"></span>
-            <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon color="primary">search</mat-icon></button>
+            <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon>search</mat-icon></button>
           </div>
           <mat-form-field>
             <mat-label>{{ t('common.filterResults') }}</mat-label>
@@ -64,8 +64,8 @@
               <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef>{{ t('adminUsers.columnAction') }}</th>
                 <td mat-cell *matCellDef="let row" class="action-cell">
-                  <button matIconButton [disabled]="isSelf(row)" (click)="onEdit(row)" [attr.aria-label]="t('adminUsers.changeRole')"><mat-icon [color]="isSelf(row) ? undefined : 'primary'">edit</mat-icon></button>
-                  <button matIconButton [disabled]="isSelf(row)" (click)="onDelete(row)" [attr.aria-label]="t('adminUsers.deleteUser')"><mat-icon [color]="isSelf(row) ? undefined : 'warn'">delete</mat-icon></button>
+                  <button matIconButton [disabled]="isSelf(row)" (click)="onEdit(row)" [attr.aria-label]="t('adminUsers.changeRole')"><mat-icon>edit</mat-icon></button>
+                  <button matIconButton [disabled]="isSelf(row)" (click)="onDelete(row)" [attr.aria-label]="t('adminUsers.deleteUser')"><mat-icon [class.danger]="!isSelf(row)">delete</mat-icon></button>
                 </td>
               </ng-container>
               <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -82,8 +82,8 @@
           @if (selected(); as user) {
             <div class="row actions">
               <span class="spacer"></span>
-              <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon color="primary">search</mat-icon></button>
-              <button type="button" matIconButton (click)="mode.set('list')" [attr.aria-label]="t('adminBouquets.backToList')"><mat-icon color="primary">list</mat-icon></button>
+              <button type="button" matIconButton (click)="mode.set('search')" [attr.aria-label]="t('common.search')"><mat-icon>search</mat-icon></button>
+              <button type="button" matIconButton (click)="mode.set('list')" [attr.aria-label]="t('adminBouquets.backToList')"><mat-icon>list</mat-icon></button>
             </div>
             <p>{{ t('adminUsers.changeRoleOf') }} <b class="crimson">{{ user.firstName }} {{ user.lastName }}</b></p>
             <p>{{ t('adminUsers.email') }} <b class="crimson">{{ user.email }}</b></p>
@@ -97,7 +97,7 @@
                 </mat-select>
                 <mat-hint align="end">{{ t('adminUsers.roleHint') }}</mat-hint>
               </mat-form-field>
-              <button matButton="filled" color="accent" class="search-button" [disabled]="!newRole()" (click)="onChangeRole()">{{ t('adminUsers.changeRoleButton') }}</button>
+              <button matButton="filled" class="search-button" [disabled]="!newRole()" (click)="onChangeRole()">{{ t('adminUsers.changeRoleButton') }}</button>
             </div>
           }
         }

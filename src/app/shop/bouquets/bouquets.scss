@@ -7,11 +7,6 @@ mat-card-content {
   padding-top: 16px;
 }
 
-.actions {
-  margin-bottom: 10px;
-}
-
-.search-button,
 .back-button,
 .narrow {
   width: 250px;
@@ -33,19 +28,19 @@ mat-card-content {
 }
 
 .category {
-  color: crimson;
+  color: var(--app-flower-red);
 }
 
 .crimson {
-  color: crimson;
+  color: var(--app-flower-red);
 }
 
 .green {
-  color: forestgreen;
+  color: var(--app-leaf-green);
 }
 
 .price-label {
   display: inline-block;
   width: 75px;
-  color: forestgreen;
+  color: var(--app-leaf-green);
 }

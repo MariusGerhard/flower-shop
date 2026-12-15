@@ -2,28 +2,26 @@
 // animate.css: only the effects we use (instead of the whole 70 KB file)
 @use 'animate.css/source/fading_entrances/fadeIn.css';
 
-// Material 3 theme. Blue as primary, green as tertiary ("accent"), the built-in error palette as "warn".
-$flower-shop-theme: mat.define-theme((
-  color: (
-    theme-type: light,
-    primary: mat.$blue-palette,
-    tertiary: mat.$green-palette,
-  ),
-  typography: (
-    brand-family: 'Roboto',
-    plain-family: 'Roboto',
-  ),
-  density: (
-    scale: 0,
-  ),
-));
-
+// Material 3 theme. Blue as primary, green as tertiary. Every color exists for light and dark,
+// the browser picks one from the setting of the device (color-scheme).
 html {
-  @include mat.all-component-themes($flower-shop-theme);
-  @include mat.system-level-colors($flower-shop-theme);
-  @include mat.system-level-typography($flower-shop-theme);
-  // Keeps color="primary" | "accent" | "warn" working on buttons, icons, radios, ...
-  @include mat.color-variants-backwards-compatibility($flower-shop-theme);
+  color-scheme: light dark;
+  @include mat.theme((
+    color: (
+      primary: mat.$blue-palette,
+      tertiary: mat.$green-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  // Header, footer and side menu. The theme's dark blues are either pastel or glaring, hence an own one.
+  --app-bar: light-dark(var(--mat-sys-primary), #23265e);
+  --app-on-bar: light-dark(var(--mat-sys-on-primary), #e4e5ff);
+  // The theme's light green is neon in dark mode, so highlighted text has its own
+  --app-leaf-green: light-dark(#1b7a1b, #83d883);
+  // The red of the flowers in the logo. For errors and deleting use --mat-sys-error.
+  --app-flower-red: light-dark(#c2123a, #ffb2bc);
 }
 
 html,
@@ -62,6 +60,23 @@ body {
   direction: ltr;
   font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  padding: 0 16px;
+  text-align: center;
+}
+
+/* Icon buttons that delete something */
+.danger {
+  color: var(--mat-sys-error);
+}
+
+/* The logos contain black text. In dark mode swap light and dark, but keep the hues. */
+@media (prefers-color-scheme: dark) {
+  .adaptive-logo {
+    filter: invert(1) hue-rotate(180deg) brightness(1.35);
+  }
 }
 
 /* ---------- Snackbar ---------- */

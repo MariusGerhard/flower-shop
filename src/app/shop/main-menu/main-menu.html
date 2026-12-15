@@ -2,14 +2,14 @@
   <h1>{{ t('menu.title') }}</h1>
   <mat-card>
     <mat-card-content class="col-center gap-md">
-      <button matButton="filled" color="accent" routerLink="/"><mat-icon>home</mat-icon>{{ t('menu.home') }}</button>
-      <button matButton="filled" color="primary" routerLink="/bouquets"><mat-icon svgIcon="bouquet" />{{ t('menu.allBouquets') }}</button>
-      <button matButton="filled" color="primary" routerLink="/flowers"><mat-icon svgIcon="flower" />{{ t('menu.createCustom') }}</button>
+      <button matButton="tonal" routerLink="/"><mat-icon>home</mat-icon>{{ t('menu.home') }}</button>
+      <button matButton="filled" routerLink="/bouquets"><mat-icon svgIcon="bouquet" />{{ t('menu.allBouquets') }}</button>
+      <button matButton="tonal" routerLink="/flowers"><mat-icon svgIcon="flower" />{{ t('menu.createCustom') }}</button>
       @if (isAdmin()) {
-        <button matButton="filled" color="warn" routerLink="/control"><mat-icon>settings</mat-icon>{{ t('menu.adminControl') }}</button>
+        <button matButton="tonal" routerLink="/control"><mat-icon>settings</mat-icon>{{ t('menu.adminControl') }}</button>
       }
-      <button matButton="filled" color="warn" routerLink="/profile"><mat-icon>account_circle</mat-icon>{{ t('menu.profile') }}</button>
-      <button matButton="filled" color="accent" routerLink="/orders" class="orders-button"><mat-icon>receipt_long</mat-icon>{{ t('menu.myOrders') }}</button>
+      <button matButton="tonal" routerLink="/profile"><mat-icon>account_circle</mat-icon>{{ t('menu.profile') }}</button>
+      <button matButton="tonal" routerLink="/orders"><mat-icon>receipt_long</mat-icon>{{ t('menu.myOrders') }}</button>
     </mat-card-content>
   </mat-card>
 </section>
