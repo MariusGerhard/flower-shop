@@ -42,9 +42,22 @@ describe('AdminBouquets', () => {
     component = TestBed.createComponent(AdminBouquets).componentInstance;
   });
 
-  it('loads nothing until searched', () => {
+  it('shows all bouquets right away', () => {
     TestBed.tick();
-    expect(firebase.watchBouquets).not.toHaveBeenCalled();
+
+    expect(component['mode']()).toBe('list');
+    expect(firebase.watchBouquets).toHaveBeenCalledExactlyOnceWith(null);
+    expect(component['dataSource'].data).toEqual([rose]);
+    expect(component['isLoading']()).toBe(false);
+  });
+
+  it('finishes loading when all bouquets are requested again', () => {
+    TestBed.tick();
+    component['load'](null);
+    TestBed.tick();
+
+    expect(firebase.watchBouquets).toHaveBeenCalledTimes(2);
+    expect(component['isLoading']()).toBe(false);
   });
 
   it('passes only the first filled search field', () => {

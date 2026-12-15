@@ -50,26 +50,24 @@ export class AdminBouquets {
   private readonly firebase = inject(FirebaseService);
   private readonly ui = inject(UiService);
 
-  protected readonly mode = signal<Mode>('search');
-  protected readonly isLoading = signal(false);
+  protected readonly mode = signal<Mode>('list');
+  protected readonly isLoading = signal(true);
   protected readonly editing = signal<Bouquet | null>(null);
   protected readonly pictureUrl = signal<string | null>(null);
 
-  /** undefined = nothing loaded yet, null = all bouquets */
-  private readonly filter = signal<BouquetFilter | null | undefined>(undefined);
+  /** Filter null = all bouquets. Wrapped in an object, so that loading the same filter again also reloads. */
+  private readonly request = signal<{ filter: BouquetFilter | null }>({ filter: null });
   private readonly bouquets = toSignal(
-    toObservable(this.filter).pipe(
-      switchMap((filter) =>
-        filter === undefined
-          ? of([] as Bouquet[])
-          : this.firebase.watchBouquets(filter).pipe(
-              tap(() => this.isLoading.set(false)),
-              catchError((err) => {
-                this.isLoading.set(false);
-                this.ui.showError(err, 'adminBouquets.loadFailed');
-                return of([] as Bouquet[]);
-              }),
-            ),
+    toObservable(this.request).pipe(
+      switchMap(({ filter }) =>
+        this.firebase.watchBouquets(filter).pipe(
+          tap(() => this.isLoading.set(false)),
+          catchError((err) => {
+            this.isLoading.set(false);
+            this.ui.showError(err, 'adminBouquets.loadFailed');
+            return of([] as Bouquet[]);
+          }),
+        ),
       ),
     ),
     { initialValue: [] as Bouquet[] },
@@ -91,7 +89,7 @@ export class AdminBouquets {
   protected load(filter: BouquetFilter | null): void {
     this.isLoading.set(true);
     this.pictureUrl.set(null);
-    this.filter.set(filter);
+    this.request.set({ filter });
     this.mode.set('list');
   }
 
