@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 
 import { FirebaseMock, UiMock, createFirebaseMock, createUiMock, provideFirebaseMock } from '../../../testing/firebase-mock';
 import { Bouquet } from '../../shared/models/bouquet.model';
+import { PICTURE_STORAGE_AVAILABLE } from '../../shared/picture-storage';
 import { AdminBouquets } from './admin-bouquets';
 
 const rose: Bouquet = {
@@ -49,6 +50,18 @@ describe('AdminBouquets', () => {
     expect(firebase.watchBouquets).toHaveBeenCalledExactlyOnceWith(null);
     expect(component['dataSource'].data).toEqual([rose]);
     expect(component['isLoading']()).toBe(false);
+  });
+
+  it('offers the picture buttons only while the picture storage is available', async () => {
+    const fixture = TestBed.createComponent(AdminBouquets);
+    await fixture.whenStable();
+    const icons = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.action-cell mat-icon'));
+
+    expect(icons.map((icon) => icon.textContent)).toEqual([
+      ...(PICTURE_STORAGE_AVAILABLE ? ['photo_camera', 'hide_image'] : []),
+      'edit',
+      'delete',
+    ]);
   });
 
   it('finishes loading when all bouquets are requested again', () => {
