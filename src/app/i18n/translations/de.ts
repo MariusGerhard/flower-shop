@@ -45,6 +45,8 @@ export const de: Translations = {
     adminControl: 'Verwaltung',
     profile: 'Profil',
     myOrders: 'Meine Bestellungen',
+    orders: 'Bestellungen',
+    quickAccess: 'Schnellzugriff',
     login: 'Anmelden',
     register: 'Registrieren',
     logout: 'Abmelden',

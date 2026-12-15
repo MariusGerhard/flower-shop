@@ -1,0 +1,20 @@
+@if (isAuth()) {
+  <nav [attr.aria-label]="t('nav.quickAccess')">
+    <a routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">
+      <mat-icon>home</mat-icon>
+      <span>{{ t('nav.home') }}</span>
+    </a>
+    <a routerLink="/bouquets" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <mat-icon>local_florist</mat-icon>
+      <span>{{ t('nav.bouquets') }}</span>
+    </a>
+    <a routerLink="/orders" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <mat-icon>receipt_long</mat-icon>
+      <span>{{ t('nav.orders') }}</span>
+    </a>
+    <a routerLink="/profile" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <mat-icon>account_circle</mat-icon>
+      <span>{{ t('nav.profile') }}</span>
+    </a>
+  </nav>
+}
