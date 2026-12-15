@@ -33,8 +33,14 @@ mat-divider {
 }
 
 // At the bottom, away from the pages
-.logout {
+.bottom {
   margin-top: auto;
+}
+
+.version {
+  margin: 4px 0 4px 16px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
 }
 
 // A real button: without the browser's own frame and centered text

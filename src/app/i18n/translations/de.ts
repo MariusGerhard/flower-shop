@@ -53,6 +53,7 @@ export const de: Translations = {
     openMenu: 'Menü öffnen',
   },
   footer: {
+    version: 'Version {version}',
     rights: 'Marius Gerhard. Alle Rechte vorbehalten.',
     legalNotice: 'Impressum',
     privacy: 'Datenschutz',
@@ -68,6 +69,14 @@ export const de: Translations = {
     registrationClosed: 'Neue Konten sind zurzeit nicht möglich.',
     completeProfile: 'Bitte ergänze zuerst dein Profil',
     profileCompleted: 'Dein Profil ist vollständig. Viel Spaß beim Stöbern!',
+  },
+  install: {
+    title: 'Flower Shop als App',
+    text: 'Installiere den Shop auf deinem Gerät. Dann öffnest du ihn direkt über sein eigenes Symbol.',
+    ios: 'So holst du den Shop auf deinen Home-Bildschirm: Tippe im Browser auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
+    install: 'Installieren',
+    hide: 'Ausblenden',
+    menu: 'App installieren',
   },
   demo: {
     title: 'Nur eine Demo:',

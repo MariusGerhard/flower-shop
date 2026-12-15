@@ -45,12 +45,23 @@
     }
   }
 </mat-nav-list>
-@if (isAuth()) {
-  <mat-nav-list class="logout">
-    <mat-divider />
-    <button mat-list-item type="button" (click)="onLogout()">
-      <mat-icon matListItemIcon>logout</mat-icon>
-      <span matListItemTitle>{{ t('nav.logout') }}</span>
-    </button>
-  </mat-nav-list>
-}
+<div class="bottom">
+  @if (installWay() || isAuth()) {
+    <mat-nav-list>
+      <mat-divider />
+      @if (installWay()) {
+        <button mat-list-item type="button" class="install" (click)="onInstall()">
+          <mat-icon matListItemIcon>install_mobile</mat-icon>
+          <span matListItemTitle>{{ t('install.menu') }}</span>
+        </button>
+      }
+      @if (isAuth()) {
+        <button mat-list-item type="button" class="logout" (click)="onLogout()">
+          <mat-icon matListItemIcon>logout</mat-icon>
+          <span matListItemTitle>{{ t('nav.logout') }}</span>
+        </button>
+      }
+    </mat-nav-list>
+  }
+  <p class="version">{{ t('footer.version', { version }) }}</p>
+</div>

@@ -12,6 +12,7 @@ import { BottomNav } from './navigation/bottom-nav/bottom-nav';
 import { Footer } from './navigation/footer/footer';
 import { Header } from './navigation/header/header';
 import { Sidenav } from './navigation/sidenav/sidenav';
+import { InstallService } from './shared/services/install.service';
 import { FirebaseService } from './shared/services/firebase.service';
 
 @Component({
@@ -34,6 +35,8 @@ export class App {
 
     // Starts the auth listener as soon as the app boots
     inject(FirebaseService);
+    // Right away as well: the browser reports only once that the shop can be installed
+    inject(InstallService);
 
     const iconRegistry = inject(MatIconRegistry);
     iconRegistry.setDefaultFontSetClass('material-symbols-rounded', 'mat-ligature-font');
