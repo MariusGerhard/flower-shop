@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // The role is stored in Firestore, in the user document of the signed-in account.
+    function isAdmin() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/user/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/user/$(request.auth.uid)).data.get('role', '') == 'admin';
+    }
+
+    match /{allPaths=**} {
+      allow read: if request.auth != null;
+      allow create, update: if isAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -32,6 +32,7 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import { deleteObject, getDownloadURL, getStorage, ref } from 'firebase/storage';
 
@@ -85,6 +86,8 @@ export class FirebaseService {
   private readonly _profile = signal<UserModel | null>(null);
   private profileUnsubscribe: Unsubscribe | null = null;
   private resolveAuthReady!: () => void;
+  private _profileReady = Promise.resolve();
+  private resolveProfileReady: () => void = () => {};
 
   /** Logged-in Firebase Auth user (or null). */
   readonly authUser = this._authUser.asReadonly();
@@ -92,8 +95,15 @@ export class FirebaseService {
   readonly profile = this._profile.asReadonly();
   readonly isAuth = computed(() => this._authUser() !== null);
   readonly userRole = computed(() => this._profile()?.role ?? null);
+  /** Only decides what the app shows. The data itself is protected by firestore.rules and storage.rules. */
+  readonly isAdmin = computed(() => this.userRole() === 'admin');
   /** Resolves once Firebase has restored (or not) the previous session. */
   readonly authReady = new Promise<void>((resolve) => (this.resolveAuthReady = resolve));
+
+  /** Resolves once the profile (and role) of the current user has been loaded, or loading failed. */
+  get profileReady(): Promise<void> {
+    return this._profileReady;
+  }
 
   constructor() {
     onAuthStateChanged(this.auth, (user) => {
@@ -243,10 +253,12 @@ export class FirebaseService {
     );
   }
 
-  /** Saves the order and increments the order counter of the user. */
+  /** Saves the order and increments the order counter of the user (both or neither). */
   async placeOrder(order: Order): Promise<void> {
-    await addDoc(collection(this.db, ORDERS), order);
-    await updateDoc(doc(this.db, USERS, order.userId), { countOrders: increment(1) });
+    const batch = writeBatch(this.db);
+    batch.set(doc(collection(this.db, ORDERS)), order);
+    batch.update(doc(this.db, USERS, order.userId), { countOrders: increment(1) });
+    await batch.commit();
   }
 
   // ---------- internal ----------
@@ -266,16 +278,25 @@ export class FirebaseService {
     this.profileUnsubscribe?.();
     this.profileUnsubscribe = null;
     this._profile.set(null);
+    this.resolveProfileReady();
     if (!user) {
+      this._profileReady = Promise.resolve();
       return;
     }
+    let resolveReady!: () => void;
+    this._profileReady = new Promise<void>((resolve) => (resolveReady = resolve));
+    this.resolveProfileReady = resolveReady;
     this.profileUnsubscribe = onSnapshot(
       query(collection(this.db, USERS), where('authId', '==', user.uid)),
       (snapshot) => {
         const d = snapshot.docs[0];
         this._profile.set(d ? ({ ...d.data(), id: d.id } as UserModel) : null);
+        resolveReady();
       },
-      (error) => console.error(error),
+      (error) => {
+        console.error(error);
+        resolveReady();
+      },
     );
   }
 

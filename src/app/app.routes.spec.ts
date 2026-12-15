@@ -1,4 +1,4 @@
-import { authGuard } from './auth/auth.guard';
+import { adminGuard, authGuard } from './auth/auth.guard';
 import { routes } from './app.routes';
 
 describe('routes', () => {
@@ -8,6 +8,11 @@ describe('routes', () => {
   it('protects all shop, profile and admin pages with the auth guard', () => {
     const paths = protectedGroup?.children?.map((r) => r.path);
     expect(paths).toEqual(['shop', 'flowers', 'bouquets', 'orders', 'profile', 'control']);
+  });
+
+  it('lets only admins open the control page', () => {
+    const guarded = protectedGroup?.children?.filter((r) => r.canActivate?.includes(adminGuard));
+    expect(guarded?.map((r) => r.path)).toEqual(['control']);
   });
 
   it('keeps login, registration and legal pages public', () => {

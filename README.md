@@ -26,8 +26,18 @@ to exist (copy the example file).
 
 ```bash
 pnpm build             # output: dist/flower-shop/browser
-firebase deploy        # hosting serves dist/flower-shop/browser
+firebase deploy --only hosting            # website: dist/flower-shop/browser
+firebase deploy --only firestore,storage  # security rules: firestore.rules, storage.rules
 ```
+
+## Access rights
+
+The rules in `firestore.rules` and `storage.rules` protect the data; the `adminGuard` only decides what the app shows.
+
+- Customers read and edit their own profile (not role or email) and read and create their own orders.
+- Signed-in users read bouquets, flowers and pictures. Only admins change them.
+- Admins (`role: 'admin'` in `user/{uid}`) see and manage everything. The document id must be the Firebase Auth uid.
+- `employee` currently has the same rights as a normal customer.
 
 ## Languages (German / English)
 
@@ -43,7 +53,7 @@ browser language is used. Texts live in `src/app/i18n/translations/en.ts` and `d
 ## Structure
 
 - `src/app/shared/services/firebase.service.ts`: all Firebase access (modular JS SDK), auth state as signals
-- `src/app/auth`: login, register, password reset, profile, `authGuard`
+- `src/app/auth`: login, register, password reset, profile, `authGuard`, `adminGuard`
 - `src/app/shop`: menu, bouquets (search, details, order, extras), custom flowers, my orders
 - `src/app/admin`: control page with tabs for bouquets, orders and users
 - `src/styles.scss`: Material 3 theme and small layout helpers (replace the old `@angular/flex-layout`)

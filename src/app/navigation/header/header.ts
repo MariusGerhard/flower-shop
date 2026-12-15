@@ -24,6 +24,7 @@ export class Header {
 
   protected readonly title = inject(HeaderTitleService).title;
   protected readonly isAuth = this.firebase.isAuth;
+  protected readonly isAdmin = this.firebase.isAdmin;
 
   protected onLogout(): void {
     this.firebase.logoutUser();

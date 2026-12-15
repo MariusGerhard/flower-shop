@@ -60,6 +60,7 @@ export const en = {
     resetSent: 'E-Mail was sent',
     logoutSuccessful: 'Logout successful',
     pleaseLogin: 'Please login first',
+    adminOnly: 'This area is only for admins',
   },
   home: {
     card1Before: 'The ',

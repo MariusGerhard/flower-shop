@@ -59,6 +59,7 @@ export const de: Translations = {
     resetSent: 'E-Mail wurde verschickt',
     logoutSuccessful: 'Du bist abgemeldet',
     pleaseLogin: 'Bitte melde dich zuerst an',
+    adminOnly: 'Dieser Bereich ist nur für Admins',
   },
   home: {
     card1Before: 'Das ',
