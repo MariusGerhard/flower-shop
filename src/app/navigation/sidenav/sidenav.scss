@@ -1,19 +1,47 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   min-height: 100%;
-  background: var(--app-bar);
-  --mat-list-list-item-label-text-color: var(--app-on-bar);
-  --mat-list-list-item-leading-icon-color: var(--app-on-bar);
-  --mat-list-list-item-hover-label-text-color: var(--app-on-bar);
-  --mat-list-list-item-focus-label-text-color: var(--app-on-bar);
+  // Keeps clear of the notch and the home indicator of phones
+  padding: calc(16px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));
 }
 
-// Also in hover/focus state (Material would switch to a dark icon color there)
-mat-icon {
-  color: var(--app-on-bar) !important;
+.logo {
+  align-self: flex-start;
+  height: 56px;
+  margin: 0 0 8px 12px;
 }
 
-// "Logout" is a button, whose text would be centered
-button[mat-list-item] {
+.mat-mdc-list-item {
+  margin-bottom: 4px;
+  border-radius: 24px;
+}
+
+mat-divider {
+  margin: 8px 0 12px;
+}
+
+.active {
+  --mat-list-list-item-label-text-color: var(--mat-sys-on-secondary-container);
+  --mat-list-list-item-hover-label-text-color: var(--mat-sys-on-secondary-container);
+  --mat-list-list-item-focus-label-text-color: var(--mat-sys-on-secondary-container);
+  --mat-list-list-item-leading-icon-color: var(--mat-sys-on-secondary-container);
+  --mat-list-list-item-hover-leading-icon-color: var(--mat-sys-on-secondary-container);
+  --mat-list-list-item-label-text-weight: 700;
+  background: var(--mat-sys-secondary-container);
+}
+
+// At the bottom, away from the pages
+.logout {
+  margin-top: auto;
+}
+
+// A real button: without the browser's own frame and centered text
+button.mat-mdc-list-item {
+  border: 0;
+  background: none;
+  font: inherit;
   text-align: start;
+  cursor: pointer;
 }

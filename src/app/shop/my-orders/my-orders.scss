@@ -19,3 +19,8 @@ button[matButton] {
   margin-top: 15px;
   width: 250px;
 }
+
+mat-form-field.full-width {
+  width: 100%;
+  max-width: none;
+}

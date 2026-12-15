@@ -316,7 +316,10 @@ export class FirebaseService {
       this.ui.notify('auth.loginSuccessful');
       await this.router.navigate(['/shop']);
     } catch (err) {
-      this.handleError(err);
+      // Replaced by a newer login window: nothing the user has to know
+      if ((err as { code?: string }).code !== 'auth/cancelled-popup-request') {
+        this.handleError(err);
+      }
       throw err;
     }
   }
