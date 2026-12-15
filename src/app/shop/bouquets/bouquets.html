@@ -15,7 +15,7 @@
       }
       @for (bouquet of visibleBouquets(); track bouquet.id) {
         <mat-card class="content-card clickable bouquet-card" (click)="onDetails(bouquet)">
-          <img class="thumb" src="/assets/images/home_pic_2_small.jpg" [alt]="t('bouquets.picture', { name: bouquet.name })">
+          <img class="thumb" loading="lazy" [src]="picture(bouquet)" [alt]="t('bouquets.picture', { name: bouquet.name })">
           <div>
             <mat-card-header>
               <mat-card-title>{{ bouquet.name }}</mat-card-title>
@@ -43,7 +43,7 @@
             <mat-card-title>{{ bouquet.name }}</mat-card-title>
             <mat-card-subtitle>{{ bouquet.flower }}</mat-card-subtitle>
           </mat-card-header>
-          <img mat-card-image src="/assets/images/home_pic_2_small.jpg" [alt]="t('bouquets.picture', { name: bouquet.name })">
+          <img mat-card-image [src]="picture(bouquet)" [alt]="t('bouquets.picture', { name: bouquet.name })">
           <mat-card-content>
             <h3 class="category">{{ t('bouquets.willLove', { category: bouquet.category }) }}</h3>
             <p>{{ bouquet.description }}</p>
